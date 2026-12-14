@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HilbertA · ICML 2026</title>
+  <meta name="description" content="Hilbert-curve–aligned sparse attention for 2D structured data. Explore the attention pattern and compare FLUX.1-dev quality and speed on an H100.">
+  <link rel="canonical" href="https://wenboluu.github.io/hilberta/">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/macaw.webp" as="image">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/opening.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/story.css">
+  <link rel="stylesheet" href="assets/gpu.css">
+  <script>
+    // Select the reading path before the first paint, including direct links.
+    const defaultReading = 'story';
+    function readingPath() {
+      const id = location.hash.slice(1);
+      if (['story', 'beak', 'beak-demo', 'growth', 'budget', 'neighbors', 'layout', 'memory', 'gpu', 'ordering', 'open-gpu', 'open-ordering',
+           'path-order', 'curves', 'propagation', 'examples', 'direct', 'deployment'].includes(id)) return 'story';
+      if (id === 'tldr') return 'tldr';
+      return history.state?.reading || document.documentElement.dataset.reading || defaultReading;
+    }
+    document.documentElement.dataset.reading = readingPath();
+  </script>
+  <script defer src="assets/playback.js"></script>
+  <script defer src="assets/iso-kit.js"></script>
+  <script defer src="assets/gpu.js"></script>
+  <script defer src="assets/opening.js"></script>
+  <script defer src="assets/motion.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.77.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.624-5.475 5.921.43.372.81 1.102.81 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57A12.01 12.01 0 0 0 24 12.297c0-6.627-5.373-12-12-12Z"/>
+    </symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24">
+      <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15"/>
+    </symbol>
+    <symbol id="i-report" viewBox="0 0 24 24">
+      <path d="M3 3v17h18M8 15v-4m5 4V5m5 10V8"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>
+    </symbol>
+  </svg>
+  <span id="tldr"></span><span id="story"></span>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="wrap" aria-label="Main">
+    <a class="venue" href="https://proceedings.mlr.press/v306/zheng26m.html">
+      <img width="28" height="28" src="assets/icon.svg" alt="">ICML 2026
+    </a>
+    <a href="#overview" class="wide">Method</a>
+    <a href="#results">Results</a>
+    <a href="#scaling" class="wide">Scaling</a>
+    <a href="https://github.com/wenboluu/hilberta"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    <a class="paper" href="https://proceedings.mlr.press/v306/zheng26m.html"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
+  </nav>
+
+  <main id="main">
+    <header class="wrap">
+      <h1>HilbertA</h1>
+      <p class="title">Hilbert-Curve–Aligned Sparse Attention for 2D Structured Data</p>
+      <p class="authors"><span>Shaoyi Zheng<sup>*</sup></span> <span>Wenbo Lu<sup>*</sup></span> <span>Yuxuan Xia</span> <span>Shenji Wan</span></p>
+      <p class="affiliation"><a href="https://www.nyu.edu/"><img src="assets/nyu.png" alt="" width="18" height="18">New York University</a> <span><sup>*</sup>Co-first authors</span></p>
+      <div class="reading" role="group" aria-label="Reading length">
+        <a href="#story">Full story</a>
+        <a href="#tldr">TL;DR</a>
+      </div>
+    </header>
+
+    <section class="wrap story-only" id="beak">
+      <div>
+        <h2>Where does the beak bend?</h2>
+        <p>A diffusion transformer represents each image patch with a vector called a <strong>token</strong>. The beak spans two patches. How does the model line up the edges?</p>
+      </div>
+      <figure id="beak-demo" aria-label="illustration of a patch boundary">
+        <div class="beak-crops">
+          <div class="beak-portrait" role="img" aria-label="The beak spans two patches at the top right of the image."></div>
+          <svg viewBox="0 0 36 260" aria-hidden="true"><path d="M0 0H36 M0 130L36 260"/></svg>
+          <div class="beak-zoom" role="img" aria-label="A magnified view of the two patches">
+            <div></div><div></div>
+          </div>
+        </div>
+        <figcaption class="opening-toolbar">
+          <div class="switch" role="group" aria-label="Illustrative patch alignment">
+            <button type="button">Aligned</button>
+            <button type="button">Possible seam</button>
+          </div>
+          <span class="opening-player"></span>
+        </figcaption>
+      </figure>
+      <p><strong>Attention</strong> lets one token use information from another. Without that exchange, even a small disagreement can leave a seam. The example shifts one patch to illustrate the effect.</p>
+    </section>
+
+    <div class="prose story-only">
+      <p>With <strong>full attention</strong>, every image token scores every other image token and itself. What happens when we double the width and height in FLUX.1-dev?</p>
+      <p>We get four times as many queries, each scoring four times as many keys. That makes <strong>16 times as many image-to-image scores</strong> per head, per layer.</p>
+    </div>
+
+    <figure id="growth" class="wide-figure story-only" aria-label="resolution changes"></figure>
+
+    <section class="prose story-only" id="budget">
+      <h2>Which pairs would you keep?</h2>
+      <p>For 16 patches, full attention fills all 256 cells of the matrix. Each row shows which patches one query can see.</p>
+      <p>Split the sequence into four <strong>tiles</strong>. If each query sees only its own tile, the GPU computes four small squares of 16 scores each. That leaves just 64 scores.</p>
+      <p>Read the grid row by row, starting at the top left. Each group of four patches forms a horizontal strip.</p>
+    </section>
+
+    <figure id="neighbors" class="wide-figure story-only" aria-label="patch connections"></figure>
+
+    <div class="prose story-only">
+      <p>Patch 4 can see the far end of its row. The bend in the beak continues just below it, in patch 8, across the tile boundary.</p>
+    </div>
+    <section class="prose story-only" id="layout">
+      <h2>The cost of a square window</h2>
+      <p>A 2 × 2 window puts the beak back together. The GPU needs patches 3, 4, 7 and 8. In row-major memory, 5 and 6 sit in the middle.</p>
+      <p>Each row of the window occupies a separate range in memory. As the window moves, the GPU may need to gather or repack the keys and values.</p>
+    </section>
+
+    <figure id="memory" class="wide-figure story-only" aria-label="memory order"></figure>
+
+    <button type="button" class="aside-link story-only" id="open-gpu" aria-haspopup="dialog" aria-controls="gpu">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 12l16-8 16 8-16 8Z" fill="var(--other)"/><path d="M2 18l16 8 16-8M2 24l16 8 16-8"/></svg>
+      Why can scattered reads slow down a GPU?
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M14 5l7 7-7 7"/></svg>
+    </button>
+    <dialog id="gpu" class="aside-panel" aria-labelledby="gpu-title">
+      <div class="aside-head">
+        <h2 id="gpu-title">Why can scattered reads slow down a GPU?</h2>
+        <button type="button" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+      </div>
+      <p>Each blue dot is a thread asking for four bytes. The GPU reads memory in chunks. All eight requests can fit in one chunk. Spread them out and the GPU may need eight.</p>
+      <figure id="coalescing" aria-label="coalesced and scattered reads">
+        <div class="gpu-stages">
+          <div class="switch" role="group" aria-label="Address pattern">
+            <button type="button">Scattered</button>
+            <button type="button">Contiguous</button>
+          </div>
+          <span class="player"></span>
+        </div>
+        <svg id="lanes" viewBox="0 0 560 165" role="img"></svg>
+        <figcaption id="sector-count"></figcaption>
+      </figure>
+      <h3>What coalescing means</h3>
+      <p>An NVIDIA <strong>warp</strong> has 32 threads. For one global load instruction, the GPU combines the active threads’ requests into as few memory transactions as possible. This is <strong>memory coalescing</strong>.</p>
+      <p>On an H100, a <strong>sector</strong> is an aligned 32-byte region. Our eight active threads can read all eight words in one sector in any order. With a 32-byte stride, they touch eight sectors.</p>
+      <p>That leaves seven eighths of each sector unused by this load. Cache hits and reuse affect how many bytes actually come from high-bandwidth memory (HBM).</p>
+      <h3>From memory to attention</h3>
+      <p>Now each number represents a patch. Follow its key and value vectors from HBM through on-chip shared memory (SRAM) to the compute units.</p>
+      <figure id="gpu-demo" aria-label="GPU memory flow">
+        <div class="gpu-heading">
+          <div class="switch" role="group" aria-label="GPU address order">
+            <button type="button">Row-major</button>
+            <button type="button">Hilbert</button>
+          </div>
+          <strong id="ranges"></strong>
+        </div>
+        <div class="gpu-addresses" aria-label="Token order in memory"></div>
+        <svg id="device" viewBox="0 0 640 310" role="img"></svg>
+        <div class="gpu-stages">
+          <div class="switch" role="group" aria-label="Data flow">
+            <button type="button">HBM</button><span>→</span>
+            <button type="button">SRAM</button><span>→</span>
+            <button type="button">Compute</button>
+          </div>
+          <span class="player"></span>
+        </div>
+        <figcaption id="gpu-step"></figcaption>
+      </figure>
+      <p><strong>Two token ranges can both have coalesced loads.</strong> Each vector spans many words. A warp can read consecutive words within either row.</p>
+      <p>Hilbert order puts this window in one range. The kernel can use regular block addresses and skip a separate packing pass.</p>
+      <a class="aside-source" href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#coalesced-access-to-global-memory">NVIDIA’s guide to coalesced reads ↗</a>
+    </dialog>
+
+    <div class="prose story-only">
+      <p>Reorder the tokens once, keeping each token’s image coordinates. Full attention still sees the same keys. Undo the permutation and the mathematical result is unchanged.</p>
+      <p>With tiled attention, <strong>the order decides which patches can talk to one another.</strong></p>
+    </div>
+    <section class="prose story-only" id="path-order">
+      <h2>A path through the image</h2>
+      <p>A Hilbert curve visits one small square at a time. Our composite curve places patches 7, 3, 4 and 8 together, so the GPU can read the beak tile in one stretch.</p>
+    </section>
+
+    <figure id="overview" class="wrap" aria-label="tile highlights">
+      <div class="diagrams">
+        <div class="diagram">
+          <div class="square photo">
+            <img src="assets/macaw.webp" alt="A scarlet macaw with gold and blue wing feathers" width="1254" height="1254">
+            <svg id="path" viewBox="0 0 320 320" role="img" aria-label="The path visits each patch once in composite Hilbert order."></svg>
+          </div>
+          <h3>Hilbert order</h3>
+        </div>
+        <div class="diagram">
+          <div id="strips" class="square" role="group" aria-label="Highlight a tile in the image and attention mask"></div>
+          <h3>Four <span class="wide">contiguous </span>tiles</h3>
+        </div>
+        <div class="diagram">
+          <svg id="tile-mask" class="square" viewBox="0 0 320 320" role="img" aria-label="Four 4-by-4 squares on the diagonal. Attention uses 64 of 256 image pairs."></svg>
+          <h3>Within-tile attention</h3>
+        </div>
+      </div>
+      <figcaption>
+        <span><span>Full attention scores <strong>256 pairs</strong>.</span> <span>Four tiles need just <strong>64</strong>.</span></span>
+        <span class="player"></span>
+      </figcaption>
+    </figure>
+
+    <section class="wrap concept" id="order">
+      <div class="method-text">
+        <h2>Why order matters</h2>
+        <p>One tile per row cuts all 12 vertical links. Hilbert tiles keep eight, including the one across the beak, with the same 64 attention scores.</p>
+      </div>
+      <div class="comparison">
+        <figure>
+          <h3>Full attention</h3>
+          <svg id="full-links" viewBox="0 0 160 160" role="img"></svg>
+          <figcaption></figcaption>
+        </figure>
+        <figure>
+          <h3>Row-major tiles</h3>
+          <svg id="row-links" viewBox="0 0 160 160" role="img"></svg>
+          <figcaption></figcaption>
+        </figure>
+        <figure>
+          <h3>Hilbert tiles</h3>
+          <svg id="hilbert-links" viewBox="0 0 160 160" role="img"></svg>
+          <figcaption></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="prose story-only">
+      <p>Four square windows would give the same groups here. But what happens when a tile moves or changes size?</p>
+      <p>Hilbert repeats its pattern at several scales, so consecutive patches tend to stay close together. Follow the same 16 positions in three orderings of an 8 × 8 grid.</p>
+    </div>
+
+    <figure id="curves" class="wide-figure story-only" aria-label="scan orders"></figure>
+
+    <button type="button" class="aside-link story-only" id="open-ordering" aria-haspopup="dialog" aria-controls="ordering">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 13V3h10v10h10V3h10v10M33 23v10H23V23H13v10H3V23" stroke="var(--key)"/><path d="M3 23h10V13H3M23 23h10V13H23"/></svg>
+      How much does the ordering matter?
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M14 5l7 7-7 7"/></svg>
+    </button>
+    <dialog id="ordering" class="aside-panel" aria-labelledby="ordering-title">
+      <div class="aside-head">
+        <h2 id="ordering-title">How much does the ordering matter?</h2>
+        <button type="button" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+      </div>
+      <p>On a 64 × 64 FLUX grid, switching from row-major to composite Hilbert order brings tokens in the same tile <strong>27% closer</strong> on average.</p>
+      <figure class="offsets">
+        <h3>Row-major <span>25.80 grid units</span></h3>
+        <div id="row-phases"></div>
+        <h3>Composite Hilbert <span>18.94 grid units</span></h3>
+        <div id="curve-phases"></div>
+        <figcaption>One tile is shown. We average the Euclidean distance between distinct token pairs in each tile, then average equally over all four tiles and four offsets.</figcaption>
+      </figure>
+      <h3>Does that change image quality?</h3>
+      <p>On LightningDiT-XL’s 16 × 16 grid, Hilbert’s gFID came closest to the full attention baseline.</p>
+      <table>
+        <thead><tr><th scope="col">Scan order</th><th scope="col">gFID ↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Full attention</th><td>10.383</td></tr>
+          <tr><th scope="row">Hilbert</th><td>10.442</td></tr>
+          <tr><th scope="row">Morton</th><td>10.501</td></tr>
+          <tr><th scope="row">Serpentine</th><td>10.552</td></tr>
+        </tbody>
+      </table>
+      <a class="aside-source" href="https://proceedings.mlr.press/v306/zheng26m.html">Paper, Table 9 · ImageNet subset, 50k samples ↗</a>
+    </dialog>
+    <section class="prose story-only" id="propagation">
+      <h2>How does the eye learn about the wing?</h2>
+      <p>The eye and wing need to agree on the bird’s pose. With fixed tiles, image-to-image attention stays inside each tile across layers.</p>
+      <p>Instead, keep the tokens in place and <strong>slide the boundaries</strong> a quarter tile each layer. A token entering a new tile carries information from its old one.</p>
+      <p>A 1024² image has 64 blocks of 64 tokens here. Follow the dot by the eye. The left grid shows what it sees in one layer. On the right, its signal reaches the wing as the cuts shift four blocks at a time.</p>
+    </section>
+
+    <section class="wrap concept" id="slide-summary">
+      <div class="method-text short-only">
+        <h2>Sliding across layers</h2>
+        <p>Group the image into 64 blocks. Shift the tile boundaries by four blocks each layer. A signal can reach all 64 in four layers, even though each block sees just 16 at a time.</p>
+      </div>
+      <figure id="reach" class="wide-figure" aria-label="sliding through layers"></figure>
+    </section>
+
+    <div class="prose story-only">
+      <p>Look along the middle of each image. In <a href="https://proceedings.mlr.press/v306/zheng26m.html">Figure 11 of the paper</a>, we tested four tiles at 1024². Sliding softened the seams that appeared with fixed tiles.</p>
+    </div>
+
+    <figure id="examples" class="wide-figure story-only" aria-label="paper examples">
+      <div class="sample-head"><h3>Fixed tiles</h3><h3>Sliding tiles</h3></div>
+      <div class="sample">
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/1-fixed.jpg" alt="A steam locomotive on the tracks, generated with fixed tiles">
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/1-sliding.jpg" alt="A steam locomotive on the tracks, generated with sliding tiles">
+      </div>
+      <div class="sample" hidden>
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/2-fixed.jpg" alt="A skateboarder against a wall, generated with fixed tiles">
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/2-sliding.jpg" alt="A skateboarder against a wall, generated with sliding tiles">
+      </div>
+      <div class="sample" hidden>
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/3-fixed.jpg" alt="People serving food in a kitchen, generated with fixed tiles">
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/3-sliding.jpg" alt="People serving food in a kitchen, generated with sliding tiles">
+      </div>
+      <div class="sample" hidden>
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/4-fixed.jpg" alt="A red stop sign, generated with fixed tiles">
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/4-sliding.jpg" alt="A red stop sign, generated with sliding tiles">
+      </div>
+      <div class="sample" hidden>
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/5-fixed.jpg" alt="A cow near power lines, generated with fixed tiles">
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/5-sliding.jpg" alt="A cow near power lines, generated with sliding tiles">
+      </div>
+      <div class="sample" hidden>
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/6-fixed.jpg" alt="A mountain peak seen across a valley, generated with fixed tiles">
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/6-sliding.jpg" alt="A mountain peak seen across a valley, generated with sliding tiles">
+      </div>
+      <div class="sample" hidden>
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/7-fixed.jpg" alt="Pizza and drinks on a table, generated with fixed tiles">
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/7-sliding.jpg" alt="Pizza and drinks on a table, generated with sliding tiles">
+      </div>
+      <div class="sample" hidden>
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/8-fixed.jpg" alt="A cat and a kite, generated with fixed tiles">
+        <img loading="lazy" width="1024" height="1024" src="assets/sliding/8-sliding.jpg" alt="A cat and a kite, generated with sliding tiles">
+      </div>
+      <figcaption>
+        <button type="button" class="previous" aria-label="Previous example">←</button>
+        <span class="sample-number">1 / 8</span>
+        <button type="button" class="next" aria-label="Next example">→</button>
+        <span class="player"></span>
+      </figcaption>
+    </figure>
+
+    <section class="prose story-only" id="direct">
+      <h2>Which neighbors never meet?</h2>
+      <p>Trace the signal from <a href="#reach" id="trace-origin">row 4, column 3</a>. It reaches the block below in layer three, yet the two blocks <strong>never share a tile</strong>.</p>
+      <p>Across four sliding phases on this 64 × 64 grid, 32 of the 8,064 horizontal and vertical neighbor pairs never share a tile.</p>
+      <p>The <a href="https://proceedings.mlr.press/v306/zheng26m.html">ICML paper</a> gives all tiles access to a shared region in the image center. Our later FLUX implementation replaces that region with direct, two-way connections called <strong>block bridges</strong>.</p>
+      <p>With <strong>K1</strong>, each boundary block picks the block across the cut that shares the most grid edges with it. Each link works both ways, so several blocks can connect to the same one.</p>
+    </section>
+
+    <section class="wrap concept" id="method">
+      <div class="method-text short-only">
+        <h2>Bridging the gaps</h2>
+        <p>Some neighbors never share a tile. In our FLUX extension, <strong class="orange">bridges</strong> connect their blocks in both directions.</p>
+      </div>
+      <figure class="explorer" aria-label="block bridges">
+        <div class="controls">
+          <div class="switch" role="group" aria-label="Attention pattern">
+            <button data-mode="full" aria-pressed="false">Full</button>
+            <button data-mode="tile" aria-pressed="false">Tiles</button>
+            <button data-mode="bridge" aria-pressed="true">Tiles + bridges</button>
+          </div>
+          <div class="phase">
+            <span class="player"></span>
+            <span>Layer</span>
+            <div class="switch" role="group" aria-label="Sliding layer">
+              <button data-layer="0" aria-pressed="true">1</button>
+              <button data-layer="1" aria-pressed="false">2</button>
+              <button data-layer="2" aria-pressed="false">3</button>
+              <button data-layer="3" aria-pressed="false">4</button>
+            </div>
+          </div>
+        </div>
+        <div class="pair">
+          <div>
+            <div id="blocks" class="square" role="group" aria-label="Choose a query block with arrow keys or a click"></div>
+            <h3>Visible to one query</h3>
+          </div>
+          <div>
+            <svg id="mask" class="square" viewBox="0 0 320 320" role="img" aria-label="Image attention mask in Hilbert order. Rows are queries and columns are keys."></svg>
+            <h3>Attention mask</h3>
+          </div>
+        </div>
+        <figcaption>
+          <p id="explanation"></p>
+        </figcaption>
+      </figure>
+      <details class="short-only">
+        <summary>From the paper to FLUX.1-dev</summary>
+        <p>The <a href="https://proceedings.mlr.press/v306/zheng26m.html">ICML paper</a> uses a shared image region. The FLUX extension shown here replaces it with two-way bridges. Text stays globally connected.</p>
+        <p>The macaw is an illustration generated for the 4 × 4 example. It has 256 ordered attention entries including self-attention and 24 distinct horizontal or vertical neighbor pairs. Select a tile to trace its patches through memory and the attention mask.</p>
+        <p>The 1024² FLUX example uses 64 blocks of 64 tokens each. Select a query to highlight its mask row. The order stays fixed as the four offsets repeat.</p>
+        <p>With K1, each boundary block picks at most one external block. Adding the reverse links can give a block several neighbors.</p>
+      </details>
+    </section>
+
+    <div class="prose story-only">
+      <p>In layer one, 15 two-way bridges add 30 directed block pairs, bringing the total from 1,024 to 1,054. Text attention stays global.</p>
+      <p>With K1, all 8,064 neighboring token pairs on this grid have a direct, two-way attention link in at least one of the four layers.</p>
+    </div>
+    <section class="prose story-only" id="deployment">
+      <h2>Does it run faster?</h2>
+      <p>We trained rank-32 LoRA adapters to match full FLUX.1-dev predictions. We reorder the image tokens once before sampling and restore their order at the end.</p>
+      <p>During sampling, a Triton kernel scores each query against its tile and bridges with one shared softmax.</p>
+      <p>At 2048² on one H100, four tiles cut 28 steps of denoising from <strong>31.90 s to 19.83 s</strong>. Sixteen tiles took <strong>17.65 s</strong>. LPIPS to Full FLUX was 0.376 with four tiles and 0.422 with sixteen.</p>
+    </section>
+
+    <noscript><p class="wrap">Explore the <a href="reports/REPORT_STAGE2.html">1024² results</a> and <a href="reports/REPORT_STAGE3.html">2048² results</a> without JavaScript.</p></noscript>
+    <p id="load-error" class="wrap" hidden>Interactive data unavailable. Read the <a href="reports/REPORT_STAGE2.html">1024² report</a> or the <a href="reports/REPORT_STAGE3.html">2048² report</a>.</p>
+
+    <section id="results" class="band">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <h2>FLUX.1-dev results</h2>
+          <div class="switch" role="group" aria-label="Image resolution">
+            <button data-resolution="1024" aria-pressed="false">1024²</button>
+            <button data-resolution="2048" aria-pressed="true">2048²</button>
+          </div>
+        </div>
+        <figure id="tradeoffs" aria-label="Generation quality and speedup over Full FLUX">
+          <div class="plot-tools">
+            <div class="measures" role="group" aria-label="Quality metric">
+              <button data-measure="4" aria-pressed="true" title="Perceptual distance to Full FLUX">LPIPS ↓</button>
+              <button data-measure="0" aria-pressed="false" title="Distribution distance to COCO">FID ↓</button>
+              <button data-measure="3" aria-pressed="false" title="Image–text alignment">CLIP ↑</button>
+            </div>
+            <span class="ideal">Better <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M6 3h11v11"/></svg></span>
+          </div>
+          <div class="plot"><svg role="group"></svg></div>
+          <figcaption>
+            <span class="point-detail" hidden aria-hidden="true"></span>
+            <span>28-step speedup vs Full FLUX →</span>
+          </figcaption>
+        </figure>
+        <div class="scroll">
+          <table id="quality">
+            <caption class="sr">Generation quality and 28-step denoising time</caption>
+            <thead></thead><tbody></tbody>
+          </table>
+        </div>
+        <p class="note" id="metric-note"></p>
+        <details>
+          <summary>Evaluation protocol and reports</summary>
+          <p>Rings and shading mark the <strong>Pareto frontier</strong>. Each marked method beats every faster sparse method we tested on the selected metric. Bold marks the best sparse value for each metric.</p>
+          <p>All methods use the same 2,048 COCO validation prompts and initial latents, seed 2707 and guidance 7.5. We time 28 denoising steps with cached text on one H100 80 GB at batch 1, excluding VAE decoding and file writing.</p>
+          <p>LPIPS (AlexNet, 512²), PSNR (dB) and SSIM compare against matched Full FLUX images. FID and KID use real COCO images. KID shows mean ± SD over 100 subsets of 1,000. CLIP measures image–text alignment with ViT-L/14.</p>
+          <p>We selected the fastest tested configuration per baseline at 1024² and used it at both resolutions. CLEAR uses its 1024² local16 checkpoint. SpargeAttn uses top-k 0.25 with INT8 Q/K and FP8 V.</p>
+          <p><a href="reports/REPORT_STAGE2.html"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>1024² report</a> · <a href="reports/REPORT_STAGE3.html"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>2048² report</a></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap narrow" id="scaling">
+      <h2>Speedup by resolution</h2>
+      <div class="legend"><span>4 tiles / K1</span><span>16 tiles / K3</span><span>Full FLUX</span></div>
+      <div class="charts">
+        <figure><h3>Attention kernel</h3><svg id="kernel" viewBox="0 0 390 238" role="img"></svg></figure>
+        <figure><h3>Denoiser forward</h3><svg id="denoiser" viewBox="0 0 390 238" role="img"></svg></figure>
+      </div>
+      <p class="note">One H100 · batch 1 · relative to Full FLUX · speed only at 4096²</p>
+      <details>
+        <summary>Latency in milliseconds and benchmark scope</summary>
+        <p>Kernel latency uses resident BF16 Q/K/V and precomputed metadata, with phases weighted across 57 layers. It excludes packing. Forward latency covers one transformer pass. Both exclude compilation and warm-up.</p>
+        <div class="scroll"><table id="latencies"></table></div>
+        <p>CLEAR ran out of memory while building its 4096² mask.</p>
+      </details>
+    </section>
+
+    <section class="wrap narrow" id="reproduce">
+      <h2>Code &amp; citation</h2>
+      <p>Benchmark the kernel without weights. Trained LoRA adapters are pending release.</p>
+      <div class="links">
+        <a href="https://github.com/wenboluu/hilberta"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        <a href="https://proceedings.mlr.press/v306/zheng26m.html"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
+        <a href="https://github.com/wenboluu/hilberta/blob/main/docs/REPRODUCE.md"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Reproduction guide</a>
+        <a href="reports/REPORT_STAGE1.html"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>Training report</a>
+      </div>
+      <section id="citation">
+        <div class="section-head">
+          <h3>BibTeX</h3>
+          <button id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+        </div>
+        <pre><code>@inproceedings{pmlr-v306-zheng26m,
+  title = {{HilbertA}: {Hilbert-Curve–Aligned} Sparse Attention for {2D} Structured Data},
+  author = {Zheng, Shaoyi and Lu, Wenbo and Xia, Yuxuan and Wan, Shenji},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {306},
+  pages = {163439--163462},
+  year = {2026},
+  publisher = {PMLR},
+  url = {https://proceedings.mlr.press/v306/zheng26m.html}
+}</code></pre>
+      </section>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#main">HilbertA ↑</a><a href="https://proceedings.mlr.press/v306/zheng26m.html">ICML 2026 · PMLR 306</a></footer>
+</body>
+</html>

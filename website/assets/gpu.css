@@ -1,0 +1,85 @@
+#coalescing { margin: 22px 0 18px }
+#lanes { margin-top: 18px; width: 100%; fill: var(--blue) }
+#lanes text { font-size: 15px; fill: var(--muted); font-weight: 500 }
+#lanes .sector { fill: #e8edf1 }
+#lanes .idle { fill: #fff }
+#lanes .touched { fill: #a8cae8 }
+#lanes .touched .idle { fill: #deebf7 }
+#lanes .used { fill: var(--blue) }
+#lanes path, #device .pulse { fill: none; stroke: var(--blue); stroke-width: 3.5 }
+#lanes .route { stroke: #8db4d7; stroke-width: 1.65 }
+#lanes .transfer, #device .pulse { opacity: 0; stroke-dasharray: 16 112; stroke-linecap: round }
+#sector-count {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between;
+  align-items: baseline; color: var(--muted); font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+#sector-count strong { color: var(--accent) }
+#gpu-demo { margin: 22px auto 18px }
+.gpu-heading, .gpu-stages { display: flex; align-items: center; gap: 12px }
+.gpu-heading { justify-content: space-between }
+#ranges { font-size: 15px; color: var(--accent); text-align: end }
+.gpu-addresses { display: grid; grid-template-columns: repeat(16, 1fr); gap: 1px; margin: 22px 0 5px }
+.gpu-addresses span {
+  font-size: 13px; font-weight: 530; text-align: center; padding-block: 5px; color: var(--muted);
+  background: var(--light); font-variant-numeric: tabular-nums;
+}
+.gpu-addresses .chosen { background: var(--blue); color: white }
+.gpu-stages { justify-content: center; margin-top: 6px }
+.gpu-stages .switch span { padding: 0 4px; color: var(--muted) }
+#gpu-step { min-height: 3.2em; color: var(--muted); font-size: 15px; margin-top: 14px; text-align: center; text-wrap: balance }
+#device {
+  width: 100%; --face: #f1f6fc; --edge: #526278; --metal: #93a6b9;
+  --trace: #96adc4; --copper: #bacada;
+  filter: drop-shadow(0 5px 4px #25365222)
+}
+#device .iso-top { fill: var(--face) }
+#device .iso-fill { fill: var(--metal) }
+#device .iso-shade[data-shade="0"] { fill: #627890 }
+#device .iso-shade[data-shade="1"] { fill: #7991aa }
+#device .iso-shade[data-shade="2"] { fill: #97aec5 }
+#device .iso-shade[data-shade="3"] { fill: #b6c8da }
+#device .iso-line, #device .rim {
+  stroke-width: .78; stroke: var(--edge); fill: none;
+  stroke-linecap: round; stroke-linejoin: round
+}
+#device .iso-crease, #device .rim { stroke-width: .56; stroke: #748698 }
+#device .iso-bevel { stroke: white }
+#device .underlay, #device .separator { --face: #536b83 }
+#device .substrate, #device .die { --face: #c7d5e3 }
+#device .interposer { --face: #e1eaf2 }
+#device .contact { fill: #829ab1 }
+#device .bus, #device .wire, #device .register, #device .cell { fill: var(--trace) }
+#device .memory-slot { fill: var(--copper) }
+#device .chosen, #device[data-stage="sram"] .register,
+#device[data-stage="compute"] .cell { fill: var(--blue) }
+#device[data-stage="sram"] .bank, #device[data-stage="compute"] .unit {
+  --face: #b6dcff; --edge: var(--accent)
+}
+#device:not([data-stage="hbm"]) .chosen { fill: #699cc6 }
+#device[data-stage="sram"] .bus, #device[data-stage="compute"] .wire { fill: #6697c8 }
+@keyframes read-word { from { stroke-dashoffset: -110 } to { stroke-dashoffset: 16 } }
+@media (prefers-reduced-motion: no-preference) {
+  #coalescing[data-playing="true"] .transfer {
+    opacity: 1; animation: read-word 1.3s ease-in-out infinite;
+  }
+  #gpu-demo[data-playing="true"] #device[data-stage="sram"] .sram,
+  #gpu-demo[data-playing="true"] #device[data-stage="compute"] .compute {
+    opacity: 1; stroke: #073d72; stroke-width: 4.2; animation: read-word .85s linear infinite reverse;
+  }
+  #device path { transition: fill .36s }
+  #device[data-stage="sram"] .register, #device[data-stage="compute"] .cell { transition-delay: .22s }
+}
+@media (max-width: 600px) {
+  #lanes text { font-size: 21px }
+  #sector-count { font-size: 13px }
+  #gpu-step { font-size: 13px; min-height: 3.2em }
+  #gpu .switch button { font-size: 12px; padding-inline: 8px }
+  #ranges { font-size: 12px; line-height: 1.28 }
+  .gpu-addresses span { font-size: 10px; padding-block: 3px }
+  .gpu-heading, .gpu-stages { gap: 7px }
+  .gpu-stages .switch span { padding: 0 }
+}
+@media (max-width: 374px) {
+  #gpu .switch button { font-size: 11px; padding-inline: 6px }
+}

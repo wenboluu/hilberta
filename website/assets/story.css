@@ -1,0 +1,177 @@
+/* The two reading paths share the same figures, data and controls. */
+[hidden], :root:not([data-reading="story"]) .story-only,
+[data-reading="story"] .short-only { display: none !important }
+#tldr, #story { position: absolute; top: 0 }
+[id] { scroll-margin-top: 26px }
+header { padding-block: clamp(22px, 3vw, 42px) clamp(30px, 3.5vw, 50px) }
+.reading {
+  display: inline-flex;
+  padding: 3px;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 560;
+  background: #edf1f5;
+  border-radius: 30px;
+}
+.reading a { border-radius: inherit; padding: 6px 19px; color: var(--muted) }
+.reading a:hover { color: var(--accent); text-decoration: none }
+[data-reading="tldr"] [href="#tldr"], [data-reading="story"] [href="#story"] {
+  background: white; box-shadow: 0 1px 4px #172b4121; color: var(--ink)
+}
+.player { display: inline-flex }
+button.playback {
+  width: 34px; height: 34px; padding: 0; border-radius: 50%; display: grid;
+  place-items: center; background: #edf1f5; color: #445671; flex-shrink: 0;
+}
+button.playback:hover, #examples button:hover { background: var(--other); color: var(--accent) }
+button.playback::before {
+  content: ""; display: block; margin-left: 3px; border: solid transparent;
+  border-width: 6px 0 6px 10px; border-left-color: currentColor;
+}
+[data-playing="true"] .playback::before {
+  margin-left: 0; width: 4px; height: 12px; border: solid currentColor; border-width: 0 3px;
+}
+/* Reveal all three panels in the same frame, after the source image decodes. */
+[data-reading] #overview:not([data-playing]) { visibility: hidden }
+#overview figcaption > span > span { white-space: nowrap }
+#overview figcaption { display: flex; align-items: center; justify-content: center; gap: 16px }
+#overview[data-playing="true"] .region.muted { fill-opacity: .47 }
+#overview[data-playing="true"] :is(#strips, #tile-mask) .muted { opacity: .48 }
+@media (prefers-reduced-motion: no-preference) {
+  .region { transition: fill-opacity .28s }
+  #strips button, #tile-mask rect { transition: opacity .28s }
+  #blocks button { transition: background-color .2s }
+}
+#blocks > svg { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100% }
+#blocks path { fill: none; stroke: white; stroke-width: 5px; stroke-linejoin: round; stroke-linecap: round }
+#blocks .core { stroke: var(--ink); stroke-width: 2px }
+#slide-summary { align-items: center }
+.wide-figure, .prose { width: min(840px, 100% - 2 * var(--gutter)); margin-inline: auto }
+#reach { width: 100% }
+#beak, .prose {
+  font-size: clamp(17px, 1.7vw, 19px);
+  line-height: 1.65;
+  color: #354354;
+}
+.prose { max-width: 680px }
+.prose h2, #beak h2 { color: var(--ink); letter-spacing: -.04em; font-size: clamp(29px, 3.4vw, 38px) }
+:is(#beak, .prose) :is(p, h2) + p { margin-top: 1em }
+#beak { display: grid; grid-template-columns: 47% 47%; column-gap: 6%; align-items: center }
+#beak > div:first-child { align-self: end }
+#beak > p { align-self: start; margin-top: 1em }
+#beak-demo { grid-area: 1 / 2 / 3 / 3; width: 100% }
+#beak + .prose { margin-top: 2.6em }
+section.prose { margin-top: calc(.84 * var(--space)) }
+.prose details { margin: 0; font-size: 16px }
+[data-reading="story"] :is(.wide-figure, #overview, #method, #slide-summary) {
+  margin-block: clamp(32px, 4vw, 54px)
+}
+[data-reading="story"] #overview { max-width: 895px }
+[data-reading="story"] #order {
+  margin-top: 0; max-width: 890px; border: none;
+  padding-block: 10px clamp(32px, 5vw, 64px);
+}
+[data-reading="story"] #order h2 { font-size: clamp(26px, 3vw, 33px) }
+[data-reading="story"] :is(#method, #slide-summary) {
+  display: block; max-width: 640px; border: none; padding: 0;
+}
+[data-reading="story"] #reach { margin-block: 0 }
+#deployment { margin-bottom: var(--space) }
+.sample, .sample-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2%; text-align: center }
+.sample img { width: 100%; height: auto }
+.sample-head h3 { margin-bottom: 16px; font-size: 16px; font-weight: 570 }
+#examples figcaption {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  margin-top: 18px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted)
+}
+#examples button:not(.playback) { width: 36px; height: 36px; font-size: 21px; border-radius: 50% }
+#examples .sample-number { text-align: center; min-width: 42px }
+@media (min-width: 801px) and (max-width: 1060px) {
+  .controls { flex-wrap: wrap; justify-content: center; gap: 10px }
+  .controls .switch button { padding-inline: 8px }
+}
+@media (max-width: 800px) {
+  #beak { max-width: 620px; display: flex; flex-direction: column; gap: 24px }
+  #beak-demo { max-width: 435px }
+  #beak > p { margin-top: 0 }
+  #beak + .prose { margin-top: 1.7em }
+  #reach { margin-top: 30px }
+  [data-reading="story"] #order { max-width: 560px }
+}
+@media (max-width: 600px) {
+  #overview figcaption { gap: 12px; font-size: 15px }
+  #overview figcaption > span > span { display: block }
+  .reading { margin-top: 20px; font-size: 13px }
+  .reading a { padding: 6px 17px }
+  #beak, .prose { line-height: 1.57 }
+  .prose details { font-size: 14px }
+  .sample-head h3 { font-size: 13px; margin-bottom: 10px }
+  #examples figcaption { margin-top: 10px }
+}
+@media (max-width: 370px) {
+  .opening-toolbar { gap: 6px }
+  .opening-toolbar .switch button { padding-inline: 7px }
+}
+
+/* Optional side readings keep the main diagram at its original position. */
+.aside-link {
+  display: flex; align-items: center; gap: 18px;
+  width: min(680px, 100% - 2 * var(--gutter)); margin: 0 auto 42px;
+  text-align: left; font-size: clamp(16px, 2.1vw, 19px); font-weight: 570;
+  letter-spacing: -.024em; line-height: 1.35;
+  padding: 18px 12px; border-block: 1px solid var(--line);
+}
+.aside-link:hover { color: var(--accent); background: #f7fafc }
+.aside-link svg, .aside-head svg {
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round;
+  stroke-linecap: round; width: 24px; flex: none;
+}
+.aside-link svg:first-child { width: 36px; color: var(--accent) }
+.aside-link svg:last-child { margin-left: auto; color: var(--accent) }
+html:has(.aside-panel[open]) { overflow: hidden }
+.aside-panel {
+  --pad: clamp(20px, 4vw, 48px);
+  color: var(--ink); font: inherit; border: 0;
+  inset: 0 0 0 auto; margin: 0; width: min(640px, 100vw);
+  max-width: none; max-height: none; height: 100%;
+  padding: 0 var(--pad) var(--pad); overflow: auto; overscroll-behavior: contain;
+  box-shadow: -12px 0 50px #14294210;
+}
+.aside-panel::backdrop { background: #13263d4a }
+.aside-head {
+  display: flex; align-items: center; gap: 14px; justify-content: space-between;
+  background: white; position: sticky; top: 0; z-index: 1;
+  padding: calc(var(--pad) * .75) 0 18px;
+}
+.aside-head h2 { font-size: clamp(24px, 3vw, 30px); letter-spacing: -.035em }
+.aside-head button {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 50%; color: var(--muted); background: var(--paper);
+}
+.aside-head button:hover { background: var(--light); color: var(--accent) }
+.aside-panel > p { color: #354354; line-height: 1.6 }
+.aside-panel > p + p { margin-top: .8em }
+.aside-panel > h3 { margin: 30px 0 12px; font-size: 22px }
+.aside-source { display: inline-block; font-size: 14px; margin-top: 20px }
+.offsets { padding-block: 24px; border-block: 1px solid var(--line); margin-top: 24px }
+.offsets div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4% }
+.offsets svg { width: 100%; background: #edf2f7; fill: var(--blue); shape-rendering: crispEdges }
+.offsets h3 { display: flex; flex-wrap: wrap; gap: 5px; justify-content: space-between; margin-bottom: 14px; font-size: 16px }
+.offsets h3 span { color: var(--accent); font-weight: 540 }
+.offsets div + h3 { margin-top: 24px }
+.offsets figcaption { font-size: 14px; color: var(--muted); margin-top: 16px }
+#ordering table { margin-top: 10px }
+#ordering :is(th,td) { padding: 9px 2px }
+#ordering tr:nth-child(2) { color: var(--accent) }
+@media (prefers-reduced-motion: no-preference) {
+  .aside-panel[open] { animation: reveal .28s cubic-bezier(.21,.76,.35,1) }
+  .aside-link svg:last-child { transition: translate .2s }
+  .aside-link:hover svg:last-child { translate: 4px 0 }
+}
+@keyframes reveal { from { transform: translateX(100%) } }
+@media (max-width: 600px) {
+  .aside-link { gap: 12px; padding: 15px 2px; margin-bottom: 28px }
+  .aside-link svg:first-child { width: 30px }
+  .aside-panel > p { font-size: 15px }
+  .offsets h3 { font-size: 14px }
+}

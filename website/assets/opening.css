@@ -1,0 +1,186 @@
+/* The opening figures use their own width, including in a narrow article. */
+:is(#growth, #neighbors, #memory) {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.opening-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.opening-player { display: inline-flex; align-items: center; justify-content: center }
+.opening-image, .growth-image { position: relative; overflow: hidden; aspect-ratio: 1 }
+.opening-image img, .growth-image img { position: absolute; inset: 0; width: 100%; height: 100% }
+.opening-image { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr) }
+.opening-patch { position: relative; outline: .8px solid white }
+.opening-patch.outside { background: #ffffffd9 }
+.opening-patch b {
+  position: absolute;
+  top: 6%; left: 6%;
+  padding: 0 .28em;
+  border-radius: .22em;
+  background: #ffffffe0;
+  font-size: clamp(12px, 1.85cqw, 15px);
+  font-weight: 580;
+  line-height: 1.28;
+}
+
+/* Magnify the two patches sharing the upper edge of the beak. */
+.beak-crops { display: grid; grid-template-columns: 260fr 36fr 130fr }
+.beak-crops svg { width: 100%; stroke: #7895b0; stroke-width: 1.1; fill: none; overflow: visible }
+.beak-portrait .opening-patch { outline: none; box-shadow: inset 0 0 0 .5px #ffffff80 }
+.beak-portrait::after {
+  content: ""; position: absolute; inset: 0 0 50% 75%; border: 2px solid white;
+  box-shadow: 0 0 0 1px #183b5d, 0 0 0 350px #eef4fa25;
+}
+.beak-zoom { display: grid; grid-template-rows: 1fr 1fr; overflow: hidden }
+.beak-zoom div {
+  background: url("macaw.webp") 100% 3.85542% / 432% auto no-repeat;
+}
+.beak-zoom div + div {
+  background-position: 100% 33.9759%;
+  box-shadow: 0 -1px 0 #ffffff90;
+}
+.beak-zoom.mismatch div + div {
+  background-position: 94% 33.9759%;
+  box-shadow: 0 -2px 0 var(--bridge);
+}
+#beak-demo .opening-toolbar { margin-top: 16px }
+#beak-demo .switch { line-height: 1.5 }
+
+/* Both grey fields represent the same maximum resolution throughout. */
+#growth { max-width: 600px }
+.growth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; text-align: center }
+.growth-field {
+  background: #eef1f4; container-type: inline-size;
+  aspect-ratio: 1; position: relative; overflow: hidden;
+}
+.growth-image { width: var(--image-width) }
+.growth-area { width: var(--matrix-width); aspect-ratio: 1; background-color: var(--blue) }
+.growth-image::after, .growth-area {
+  content: "";
+  background-image: linear-gradient(to right, #fff3 1px, transparent 1px),
+    linear-gradient(to bottom, #fff3 1px, transparent 1px);
+  /* The visible grid groups tokens so it stays legible at small sizes. */
+  background-size: max(6px, 3.125cqw) max(6px, 3.125cqw);
+}
+.growth-image::after { position: absolute; inset: 0 }
+.growth-panel h3 { margin: 15px 0 3px; font-size: clamp(14px, 3.4cqw, 19px); font-weight: 530 }
+.growth-values { color: var(--blue); font-weight: 660 }
+.growth-gain { color: var(--muted); font-size: clamp(12px, 2.5cqw, 14px) }
+@media (prefers-reduced-motion: no-preference) {
+  .growth-image, .growth-area { transition: width .68s cubic-bezier(.28,.08,.18,1) }
+  .beak-zoom div + div { transition: background-position .34s ease, box-shadow .34s ease }
+}
+/* The visible part of the image corresponds to the highlighted matrix row. */
+.beak-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15%;
+  max-width: 654px;
+  margin: 0 auto;
+  padding-top: 23px;
+}
+.beak-matrix { overflow: visible; width: 100%; aspect-ratio: 1 }
+.beak-matrix rect { stroke: white; stroke-width: 1.2 }
+.beak-matrix text { fill: var(--ink); font-size: max(17px, 2cqw); font-weight: 660 }
+.beak-matrix path { fill: none; stroke: white; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+.beak-image svg {
+  position: absolute; inset: 0; width: 100%; pointer-events: none;
+  filter: drop-shadow(0 1px 1.6px #15213199);
+}
+.beak-image path { stroke: white; stroke-width: 2 }
+.beak-image circle { fill: white }
+.beak-cut .beak-image path { display: none }
+.beak-cut .beak-image circle:last-child { fill: var(--bridge) }
+.beak-cut .beak-matrix path { stroke: var(--bridge); stroke-width: 3 }
+.beak-cut .beak-link { color: #ae3918 }
+.beak-link, .beak-count {
+  text-align: center;
+  margin-top: 16px;
+  font-size: clamp(12px, 2.2cqw, 16px);
+  font-weight: 570;
+}
+
+/* Memory is a single strip, even on a phone. Only the active IDs stand out. */
+.address-pair {
+  display: grid;
+  grid-template-columns: 1fr 2.6fr;
+  align-items: center;
+  gap: 7%;
+}
+.address-image button { width: 50%; height: 50%; position: absolute }
+.address-image button:focus-visible { outline-offset: -3px }
+.address-image button:hover { box-shadow: inset 0 0 0 2px var(--blue) }
+.address-strips { display: grid; gap: clamp(42px, 6cqw, 56px); padding-bottom: 24px }
+.address-title {
+  font-size: clamp(14px, 2cqw, 16px);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.address-title span { color: var(--muted); font-size: 14px }
+.address-strips > :last-child .address-title span { color: var(--blue); font-weight: 600 }
+.address-row { display: grid; grid-template-columns: repeat(16, 1fr) }
+.address-row span {
+  display: block;
+  position: relative;
+  background-image: var(--address-image);
+  background-size: 432% 432%;
+  aspect-ratio: 1;
+  outline: 1px solid white;
+  outline-offset: -.5px;
+}
+.address-row span:not(.address-selected)::before { content: ""; position: absolute; inset: 0; background: #f4f8fbd9 }
+.address-row b {
+  position: absolute;
+  text-align: center;
+  top: calc(100% + 7px);
+  width: 100%;
+  color: var(--muted);
+  font-size: clamp(10px, 1.6cqw, 13px);
+  font-weight: 450;
+}
+.address-selected b { font-weight: 670; color: var(--accent) }
+.address-selected::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -3px 0;
+  border-block: 2px solid var(--blue);
+  pointer-events: none;
+}
+.address-first::after { left: -2px; border-left: 2px solid var(--blue) }
+.address-last::after { right: -2px; border-right: 2px solid var(--blue) }
+.address-first:first-child::after { left: 0 }
+.address-last:last-child::after { right: 0 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .opening-patch { transition: background-color .23s }
+}
+@container (max-width: 640px) {
+  .beak-pair { gap: 11% }
+  .address-pair { grid-template-columns: 1fr; gap: 22px }
+  .address-image { width: min(54%, 192px); justify-self: center }
+  .address-strips { gap: 36px }
+  .opening-toolbar { margin-top: 18px }
+}
+@container (max-width: 460px) {
+  .growth-grid { gap: 5% }
+  #growth .switch button { padding-inline: 7px; font-size: 12px }
+  .beak-pair { padding-top: 16px; gap: 9% }
+  .beak-matrix text { font-size: 24px }
+  .beak-link, .beak-count { font-size: clamp(11px, 3.5cqw, 14px); margin-top: 12px }
+  .opening-patch b { font-size: 11px }
+  .opening-toolbar .switch { font-size: 13px }
+  .opening-toolbar .switch button { padding-inline: 9px }
+}
+
+@container (max-width: 345px) {
+  #growth .opening-toolbar { gap: 7px }
+  #growth .switch button { padding-inline: 6px }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FLUX.1-dev at 1024² · HilbertA</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <main class="wrap report">
+    <a href="../index.html">← HilbertA</a>
+    <h1>FLUX.1-dev at 1024²</h1>
+    <p>All five methods used the same 2,048 COCO validation prompts and initial latents, seed 2707 and guidance 7.5.</p>
+    <h2>Image quality</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="1024² quality">
+      <table>
+        <thead>
+        <tr><th scope="col">Method</th><th scope="col">FID ↓</th><th scope="col">KID ×10³ ↓</th><th scope="col">CLIP ↑</th><th scope="col">LPIPS ↓</th><th scope="col">PSNR ↑ (dB)</th><th scope="col">SSIM ↑</th></tr>
+        </thead>
+        <tbody>
+        <tr><th scope="row">Full FLUX</th><td>49.93</td><td>10.78 ± 0.82</td><td>0.2612</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">HilbertA 4-tile K1</th><td>50.28</td><td>11.26 ± 0.88</td><td>0.2611</td><td>0.376</td><td>15.63</td><td>0.665</td></tr>
+        <tr><th scope="row">HilbertA 16-tile K3</th><td>49.79</td><td>10.66 ± 0.89</td><td>0.2610</td><td>0.414</td><td>15.09</td><td>0.645</td></tr>
+        <tr><th scope="row">CLEAR local16</th><td>49.99</td><td>10.10 ± 0.88</td><td>0.2608</td><td>0.476</td><td>13.83</td><td>0.604</td></tr>
+        <tr><th scope="row">SpargeAttn top-k 0.25</th><td>53.68</td><td>9.26 ± 0.48</td><td>0.2466</td><td>0.602</td><td>12.35</td><td>0.540</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>LPIPS (AlexNet, 512²), PSNR and SSIM use matched Full FLUX images. FID and KID use real COCO images. KID shows mean ± SD over 100 subsets of 1,000. CLIP measures image–text cosine similarity with ViT-L/14.</p>
+    <h2>28-step denoising</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="1024² denoising time">
+      <table>
+        <thead>
+        <tr><th scope="col">Method</th><th scope="col">Seconds / image ↓</th><th scope="col">Speedup ↑</th></tr>
+        </thead>
+        <tbody>
+        <tr><th scope="row">Full FLUX</th><td>5.82</td><td>1.00×</td></tr>
+        <tr><th scope="row">HilbertA 4-tile K1</th><td>5.10</td><td>1.14×</td></tr>
+        <tr><th scope="row">HilbertA 16-tile K3</th><td>4.96</td><td>1.17×</td></tr>
+        <tr><th scope="row">CLEAR local16</th><td>5.52</td><td>1.05×</td></tr>
+        <tr><th scope="row">SpargeAttn top-k 0.25</th><td>5.40</td><td>1.08×</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>One H100 80 GB, batch 1, cached text. Timing excludes VAE decoding, file writing, compilation and warm-up.</p>
+    <p>HilbertA used Flex64 for the evaluation images and paired Triton with merged BF16 LoRA weights for timing.</p>
+    <h2>Baseline selection</h2>
+    <p>We timed three configurations per baseline on 32 development prompts at 1024², including VAE decoding. The fastest median for each method determined the settings for both resolutions.</p>
+    <p>CLEAR uses the official 1024² local16 checkpoint. SpargeAttn uses top-k 0.25 with INT8 Q/K and FP8 V.</p>
+    <h2>Resolution scaling</h2>
+    <p>We kept tile counts fixed. At 4096² we measured speed only.</p>
+    <h3>Attention kernel · ms per layer</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Attention kernel latency">
+      <table>
+        <thead>
+        <tr><th scope="col">Method</th><th scope="col">1024</th><th scope="col">2048</th><th scope="col">4096</th></tr>
+        </thead>
+        <tbody>
+        <tr><th scope="row">Full FLUX</th><td>0.814</td><td>10.192</td><td>153.467</td></tr>
+        <tr><th scope="row">HilbertA 4-tile K1</th><td>0.318</td><td>2.463</td><td>30.380</td></tr>
+        <tr><th scope="row">HilbertA 16-tile K3</th><td>0.258</td><td>1.169</td><td>9.557</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Q/K/V and metadata reside on the GPU. Timing excludes packing and weights each phase by its frequency across 57 layers.</p>
+    <h3>Denoiser · ms per forward pass</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Denoiser latency">
+      <table>
+        <thead>
+        <tr><th scope="col">Method</th><th scope="col">1024</th><th scope="col">2048</th><th scope="col">4096</th></tr>
+        </thead>
+        <tbody>
+        <tr><th scope="row">Full FLUX</th><td>208.473</td><td>1150.413</td><td>11128.352</td></tr>
+        <tr><th scope="row">HilbertA 4-tile K1</th><td>179.918</td><td>712.444</td><td>3937.594</td></tr>
+        <tr><th scope="row">HilbertA 16-tile K3</th><td>177.075</td><td>639.542</td><td>2757.367</td></tr>
+        <tr><th scope="row">CLEAR local16</th><td>197.583</td><td>772.875</td><td>OOM</td></tr>
+        <tr><th scope="row">SpargeAttn top-k 0.25</th><td>193.498</td><td>713.819</td><td>3591.791</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>CLEAR ran out of memory while building its 4096² mask.</p>
+    <footer>
+      <a href="REPORT_STAGE1.html">Training and data</a>
+      <a href="REPORT_STAGE3.html">2048² results</a>
+    </footer>
+  </main>
+</body>
+</html>

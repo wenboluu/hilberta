@@ -1,0 +1,148 @@
+/* The same interval in three memory orders. */
+.curve-plots, .reach-pair {
+  display: grid;
+  text-align: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6%;
+}
+.curve-plots svg { width: 100%; margin-bottom: 15px }
+.curve-plots h3, .reach-pair h3 { font-size: 16px; font-weight: 580 }
+.curve-plots rect { fill: var(--light) }
+.curve-plots .lit { fill: #a8cdec }
+.curve-plots polyline {
+  stroke: #b2c6d9;
+  stroke-width: 2.4;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.curve-plots .interval-trace { stroke: var(--accent); stroke-width: 4 }
+.curve-plots .interval-start { fill: var(--ink); stroke: white; stroke-width: 2 }
+.motion-controls, .reach-key, .reach-key span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.motion-controls, .reach-key, .reach-count {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.motion-controls { gap: 14px; margin: 24px auto 0; max-width: 570px }
+.motion-play { flex: none; display: flex }
+.interval-label { min-width: 7em }
+.interval { flex: 1; min-width: 0 }
+.interval input {
+  margin: 0;
+  width: 100%;
+  height: 32px;
+  display: block;
+  cursor: ew-resize;
+  appearance: none;
+  background: none;
+}
+/* A thumb spanning 16 of the 64 positions, with 48 possible unit moves. */
+.interval input::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--other);
+}
+.interval input::-moz-range-track {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--other);
+}
+.interval input::-webkit-slider-thumb {
+  appearance: none;
+  width: 25%;
+  height: 18px;
+  margin-top: -4px;
+  border-radius: 4px;
+  background: var(--blue);
+}
+.interval input::-moz-range-thumb {
+  border: 0;
+  width: 25%;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--blue);
+}
+
+/* The dot keeps its address as the four cuts move along the sequence. */
+.sequence { max-width: 635px; margin: 0 auto 25px }
+.sequence-label {
+  display: flex; justify-content: space-between; color: var(--muted);
+  font-size: 14px; font-variant-numeric: tabular-nums; margin-bottom: 6px
+}
+.sequence svg { width: 100%; overflow: visible }
+.sequence rect { fill: var(--other) }
+.sequence .lit { fill: var(--blue) }
+.sequence circle { stroke: white; stroke-width: 1.7; fill: var(--ink) }
+.sequence path { stroke: var(--ink); stroke-width: 2.5 }
+
+/* Forward influence through image tiles. */
+.reach-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8%; max-width: 635px; margin: auto }
+.reach-map {
+  position: relative; isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 1px;
+  aspect-ratio: 1;
+  margin: 16px auto 10px;
+}
+.reach-map::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url("macaw.webp") 100% 40% / 108% auto no-repeat;
+  filter: grayscale(.78) contrast(.95);
+}
+.reach-map button { position: relative; background: #eff5face; outline-offset: 0; outline: .5px solid #fff9 }
+.reach-map button.lit, .reach-key span::before { background: #0b60a6cb }
+.reach-map button.lit.prior, .reach-key span:last-child::before { background: #74b8e8aa }
+.reach-map button::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1px -1px 0;
+  border: 0 solid var(--ink); z-index: 1;
+  pointer-events: none;
+}
+.reach-map .right-cut::after { border-right-width: 2px }
+.reach-map .bottom-cut::after { border-bottom-width: 2px }
+.reach-map button[aria-pressed="true"]::before, .reach-key span:first-child::before {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
+  background: var(--ink);
+}
+.reach-map button[aria-pressed="true"]::before { content: ""; position: absolute; inset: 33% }
+.reach-map button:focus-visible, .reach-map button:hover { outline: 2px solid var(--ink); z-index: 1 }
+.reach-key { margin: 20px auto 0; gap: 24px; font-size: 13px }
+.reach-key span { gap: 7px }
+.reach-key span::before { content: ""; width: 11px; height: 11px; border-radius: 2px }
+#reach .motion-controls { margin-top: 18px }
+#reach .switch button { padding-inline: 0; width: 35px }
+@media (max-width: 600px) {
+  .curve-plots { column-gap: 3% }
+  .curve-plots h3 { font-size: 12px }
+  .curve-plots svg { margin-bottom: 10px }
+  .curve-plots polyline { stroke-width: 3.4 }
+  .curve-plots .interval-trace { stroke-width: 6 }
+  .motion-controls, .reach-count { gap: 10px; font-size: 12px }
+  .motion-controls { margin-top: 14px }
+  .reach-pair { gap: 5% }
+  .sequence-label { font-size: 12px }
+  .sequence { margin-bottom: 20px }
+  .reach-pair h3 { font-size: 13px }
+  .reach-map { margin-block: 12px 6px }
+  .reach-map .right-cut::after { border-right-width: 1.5px }
+  .reach-map .bottom-cut::after { border-bottom-width: 1.5px }
+  .reach-key { gap: 12px; font-size: 11px }
+  .reach-key span { gap: 4px }
+  .reach-key span::before { width: 9px; height: 9px }
+}
+@media (max-width: 379px) {
+  .reach-key { font-size: 10px; gap: 8px }
+  .reach-pair h3 { font-size: 12px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .curve-plots rect { transition: fill .22s ease }
+  .reach-map button { transition: background-color .26s ease }
+}

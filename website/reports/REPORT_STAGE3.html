@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FLUX.1-dev at 2048² · HilbertA</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <main class="wrap report">
+    <a href="../index.html">← HilbertA</a>
+    <h1>FLUX.1-dev at 2048²</h1>
+    <p>All five methods used the same 2,048 COCO validation prompts and initial latents, seed 2707 and guidance 7.5.</p>
+    <h2>Image quality</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="2048² quality">
+      <table>
+        <thead>
+        <tr><th scope="col">Method</th><th scope="col">FID ↓</th><th scope="col">KID ×10³ ↓</th><th scope="col">CLIP ↑</th><th scope="col">LPIPS ↓</th><th scope="col">PSNR ↑ (dB)</th><th scope="col">SSIM ↑</th></tr>
+        </thead>
+        <tbody>
+        <tr><th scope="row">Full FLUX</th><td>52.40</td><td>11.88 ± 0.78</td><td>0.2579</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">HilbertA 4-tile K1</th><td>53.17</td><td>12.45 ± 0.80</td><td>0.2592</td><td>0.376</td><td>15.11</td><td>0.742</td></tr>
+        <tr><th scope="row">HilbertA 16-tile K3</th><td>52.54</td><td>12.08 ± 0.84</td><td>0.2601</td><td>0.422</td><td>14.39</td><td>0.724</td></tr>
+        <tr><th scope="row">CLEAR local16</th><td>57.23</td><td>9.24 ± 0.49</td><td>0.2491</td><td>0.629</td><td>11.14</td><td>0.595</td></tr>
+        <tr><th scope="row">SpargeAttn top-k 0.25</th><td>54.14</td><td>10.55 ± 0.51</td><td>0.2577</td><td>0.542</td><td>12.33</td><td>0.640</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>LPIPS (AlexNet, 512²), PSNR and SSIM use matched Full FLUX images. FID and KID use real COCO images. KID shows mean ± SD over 100 subsets of 1,000. CLIP measures image–text cosine similarity with ViT-L/14.</p>
+    <p>We fine-tuned each HilbertA adapter at 2048² from its 1024² checkpoint and generated evaluation images with paired Triton.</p>
+    <p>Both baselines kept the settings selected at 1024². CLEAR used its 1024² local16 checkpoint. SpargeAttn used top-k 0.25 with INT8 Q/K and FP8 V.</p>
+    <h2>28-step denoising</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="2048² denoising time">
+      <table>
+        <thead>
+        <tr><th scope="col">Method</th><th scope="col">Seconds / image ↓</th><th scope="col">Speedup ↑</th></tr>
+        </thead>
+        <tbody>
+        <tr><th scope="row">Full FLUX</th><td>31.90</td><td>1.00×</td></tr>
+        <tr><th scope="row">HilbertA 4-tile K1</th><td>19.83</td><td>1.61×</td></tr>
+        <tr><th scope="row">HilbertA 16-tile K3</th><td>17.65</td><td>1.81×</td></tr>
+        <tr><th scope="row">CLEAR local16</th><td>21.60</td><td>1.48×</td></tr>
+        <tr><th scope="row">SpargeAttn top-k 0.25</th><td>20.11</td><td>1.59×</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>One H100 80 GB, batch 1, cached text. Timing excludes VAE decoding, file writing, compilation and warm-up.</p>
+    <p>The HilbertA times come from the paired Triton benchmark run before 2048² fine-tuning.</p>
+    <footer>
+      <a href="REPORT_STAGE1.html">Training and data</a>
+      <a href="REPORT_STAGE2.html">1024² results</a>
+    </footer>
+  </main>
+</body>
+</html>

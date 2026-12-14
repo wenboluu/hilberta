@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FLUX.1-dev training · HilbertA</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <main class="wrap report">
+    <a href="../index.html">← HilbertA</a>
+    <h1>FLUX.1-dev training</h1>
+    <p>We trained separate LoRA adapters for 4 tiles / K1 and 16 tiles / K3. Both use four sliding phases, reciprocal block bridges and global text attention.</p>
+    <h2>Teacher data</h2>
+    <p>Full FLUX produced 28 velocity targets for each of two seeds per caption. The 2,048 COCO training captions yielded 114,688 records at each resolution. Both variants used the same records.</p>
+    <h2>Training schedule</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Training schedule per variant">
+      <table>
+        <thead>
+        <tr><th scope="col">Resolution</th><th scope="col">Initialization</th><th scope="col">Learning rate</th><th scope="col">Updates</th></tr>
+        </thead>
+        <tbody>
+        <tr><th scope="row">1024²</th><td>FLUX.1-dev</td><td>5e-5</td><td>1,792</td></tr>
+        <tr><th scope="row">2048²</th><td>Matching 1024² adapter</td><td>2e-5</td><td>1,792</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We froze the BF16 base model and trained FP32 LoRA weights with rank and alpha 32. Each run used Flex64, AdamW, 100 warm-up updates and one epoch at global batch 64.</p>
+    <p>The loss measures the mean squared error between the sparse model’s velocity prediction and the cached Full FLUX target.</p>
+    <h2>Evaluation data</h2>
+    <p>The training and validation sets shared no COCO image IDs or identical captions. Of 2,048 validation captions, 20 matched text in an earlier diagnostic collection and one matched a separately recorded diagnostic caption ID.</p>
+    <p><a href="https://github.com/wenboluu/hilberta/blob/main/docs/REPRODUCE.md">Training and evaluation commands ↗</a></p>
+    <footer>
+      <a href="REPORT_STAGE2.html">1024² results</a>
+      <a href="REPORT_STAGE3.html">2048² results</a>
+    </footer>
+  </main>
+</body>
+</html>

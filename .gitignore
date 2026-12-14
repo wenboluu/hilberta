@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv*/
+outputs/
+cache/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+.env*
+
+.ruff_cache/
+build/
+dist/
+efficiency_all_rows.csv

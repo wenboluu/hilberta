@@ -1,0 +1,18 @@
+.report { max-width: 816px; padding-block: clamp(24px, 5vw, 54px) }
+.report > a, .report footer { font-size: 14px; font-weight: 530 }
+.report h1 { margin: 34px 0 18px; font-size: clamp(32px, 5vw, 44px) }
+.report h2 { margin: 40px 0 16px; font-size: clamp(22px, 3vw, 26px); letter-spacing: -.03em }
+.report h3 { margin: 28px 0 10px }
+.report p { max-width: 72ch; margin-top: 14px; font-size: 15px; color: var(--muted) }
+.report .scroll + p { margin-top: 18px }
+.report table { font-size: 14px; white-space: nowrap }
+.report th, .report td { padding: 10px 8px }
+.report th:first-child { position: sticky; left: 0; padding-left: 0; background: white }
+.report footer { margin-top: 44px; gap: 20px; padding-bottom: 0 }
+.report footer a { color: var(--accent) }
+@media (max-width: 640px) {
+  .report table, .report th[scope="col"] { font-size: 12px }
+  .report th, .report td { padding: 9px 6px }
+  .report th:first-child { white-space: normal; min-width: 88px; max-width: 114px }
+  .report .scroll { scrollbar-width: thin }
+}
