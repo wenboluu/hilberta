@@ -49,3 +49,73 @@ def test_ssim_identical():
     torch.manual_seed(1)
     x = torch.rand(1, 3, 24, 24)
     assert torch.allclose(ssim(x, x), torch.tensor(1.0))
+
+
+def test_shard_order_and_coverage(tmp_path):
+    import pytest
+
+    protocol = dict(shards=2, prompt_count=3, seeds=[2707, 2708], steps=2)
+    for i in range(2):
+        shard = tmp_path / f"shard-{i:03d}"
+        shard.mkdir()
+        (shard / "protocol.json").write_text(json.dumps(protocol))
+        rows = [
+            dict(file=f"trajectory-{j // 2}.pt", step=j % 2, index=j)
+            for j in range(12)
+            if (j // 4) % 2 == i
+        ]
+        (shard / "index.json").write_text(json.dumps(rows))
+        if i == 0:
+            with pytest.raises(ValueError, match="Incomplete"):
+                Records(tmp_path)
+    data = Records(tmp_path)
+    assert [(p.name, step) for p, step in data.entries] == [
+        (f"trajectory-{j // 2}.pt", j % 2) for j in range(12)
+    ]
+    rows[-1] = rows[0]
+    (shard / "index.json").write_text(json.dumps(rows))
+    with pytest.raises(ValueError, match="duplicated"):
+        Records(tmp_path)
+
+
+def test_coco_manifest_order(tmp_path):
+    import pytest
+    from PIL import Image
+    from hilberta.coco import select
+    from hilberta.evaluate import ManifestImages
+
+    ids = tmp_path / "ids.csv"
+    ids.write_text("image_id,caption_id\n32,7\n1,2\n")
+    annotations = tmp_path / "captions.json"
+    annotations.write_text(
+        json.dumps(
+            dict(
+                annotations=[
+                    dict(id=2, image_id=1, caption="A coat"),
+                    dict(id=7, image_id=32, caption="A cat "),
+                ]
+            )
+        )
+    )
+    rows = select(annotations, ids, "evaluation")
+    assert [r["prompt"] for r in rows] == ["A cat ", "A coat"]
+    for r in rows:
+        Image.new("RGB", (r["image_id"], 7)).save(tmp_path / f"{r['id']}.png")
+    ds = ManifestImages(tmp_path, rows)
+    assert len(ds) == 2 and ds[0].shape == (3, 7, 32) and ds[1].shape == (3, 7, 1)
+    ids.write_text("image_id,caption_id\n1,7\n")
+    with pytest.raises(ValueError, match="Missing COCO pair"):
+        select(annotations, ids, "evaluation")
+
+
+def test_flex64_backward_uses_valid_tiles(monkeypatch):
+    from torch._inductor.choices import InductorChoices
+    from torch._inductor.template_heuristics.triton import FlexConfig
+    from hilberta.train import flex64_backward
+
+    hopper = FlexConfig(64, 128, 3, 8)
+    monkeypatch.setattr(InductorChoices, "get_flex_attention_bwd_configs", lambda self: [hopper])
+    choices = InductorChoices()
+    with flex64_backward():
+        assert choices.get_flex_attention_bwd_configs() == [FlexConfig(64, 64, 2, 4)]
+    assert choices.get_flex_attention_bwd_configs() == [hopper]

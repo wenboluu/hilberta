@@ -12,22 +12,33 @@ from PIL import Image
 from .runtime import prompts
 
 
-def image(path, device):
-    return (
-        torch.from_numpy(np.asarray(Image.open(path).convert("RGB")).copy())
-        .permute(2, 0, 1)[None]
-        .to(device)
-        .float()
-        / 255
-    )
+def rgb(path):
+    with Image.open(path) as im:
+        return torch.from_numpy(np.asarray(im.convert("RGB")).copy()).permute(2, 0, 1)
+
+
+class ManifestImages(torch.utils.data.Dataset):
+    """Keep KID subset draws in manifest order, even for variable-size COCO images."""
+
+    def __init__(self, folder, rows):
+        self.paths = [folder / f"{r['id']}.png" for r in rows]
+
+    def __len__(self):
+        return len(self.paths)
+
+    def __getitem__(self, i):
+        return rgb(self.paths[i])
 
 
 def ssim(x, y):
     coord = torch.arange(11, device=x.device, dtype=x.dtype) - 5
     g = torch.exp(-coord.square() / (2 * 1.5**2))
     g /= g.sum()
-    w = (g[:, None] * g[None, :]).expand(3, 1, 11, 11)
-    conv = lambda z: F.conv2d(z, w, groups=3)
+    w = g.expand(3, 1, 1, 11)
+
+    def conv(z):
+        return F.conv2d(F.conv2d(z, w, groups=3), w.transpose(-1, -2), groups=3)
+
     ux, uy = conv(x), conv(y)
     vx = conv(x * x) - ux * ux
     vy = conv(y * y) - uy * uy
@@ -70,7 +81,10 @@ def main():
     with torch.inference_mode():
         for r in rows:
             name = str(r["id"]) + ".png"
-            x, y = image(a.images / name, a.device), image(a.teacher / name, a.device)
+            x, y = [
+                rgb(folder / name)[None].to(a.device).float() / 255
+                for folder in (a.images, a.teacher)
+            ]
             if x.shape != y.shape:
                 raise ValueError("Teacher and student resolution mismatch")
             lp = float(
@@ -99,6 +113,7 @@ def main():
                 return_tensors="pt",
                 padding=True,
                 truncation=True,
+                max_length=77,
             ).to(a.device)
             z = model(**inp)
             clip = float(F.cosine_similarity(z.image_embeds, z.text_embeds).item())
@@ -108,8 +123,9 @@ def main():
     if str(a.device).startswith("cuda"):
         torch.cuda.set_device(a.device)
     scores = torch_fidelity.calculate_metrics(
-        input1=str(a.images),
-        input2=str(a.real),
+        input1=ManifestImages(a.images, rows),
+        input2=ManifestImages(a.real, rows),
+        batch_size=1,
         cuda=str(a.device).startswith("cuda"),
         fid=True,
         kid=True,
@@ -123,7 +139,7 @@ def main():
         scores[key] = dict(
             mean=float(np.mean(v)) if v else None,
             median=float(np.median(v)) if v else None,
-            p90=float(np.quantile(v, 0.9)) if v else None,
+            p90=float(np.quantile(v, 0.9, method="nearest")) if v else None,
         )
     scores["psnr_infinite_count"] = sum(r["psnr"] is None for r in values)
     a.output.parent.mkdir(parents=True, exist_ok=True)

@@ -20,17 +20,17 @@
 
 [![HilbertA pipeline: reorder image tokens, partition into tiles, and slide the tile boundaries.](docs/assets/hilberta-pipeline.png)](docs/assets/hilberta-pipeline.pdf)
 
-HilbertA orders image tokens along a Hilbert curve so nearby patches tend to stay close in memory. Attention runs within contiguous tiles. Sliding the boundaries between layers lets information cross tiles.
+HilbertA groups image patches into contiguous attention tiles along a Hilbert curve. Sliding the tiles changes which patches can interact. **Reciprocal bridges** give neighboring blocks on opposite sides of a tile boundary direct, two-way attention.
 
-The **FLUX.1-dev extension** replaces the paper’s shared image region with two-way block bridges and keeps text attention global. Inference uses a paired Triton kernel and keeps tokens in Hilbert order throughout sampling. Training uses FlexAttention.
+The FLUX.1-dev implementation uses FlexAttention for training and a paired Triton kernel for inference. It keeps tokens in Hilbert order across all sampling steps.
 
 | FLUX.1-dev at 2048² | 28-step denoising ↓ | Speedup ↑ | LPIPS vs. Full ↓ |
 |---|---:|---:|---:|
 | Full attention | 31.90 s | 1.00× | — |
-| **HilbertA · 4 tiles / K1 (default)** | 19.83 s | 1.61× | **0.376** |
-| HilbertA · 16 tiles / K3 | **17.65 s** | **1.81×** | 0.422 |
+| **HilbertA · 4 tiles / K1 (default)** | 19.83 s | 1.61× | **0.3759** |
+| HilbertA · 16 tiles / K3 | **17.65 s** | **1.81×** | 0.4221 |
 
-We measured LPIPS on 2,048 COCO prompts with the 2048² adapters. Timings come from an earlier benchmark on one H100, batch 1, with cached text and no VAE decoding. [All results](docs/RESULTS.md)
+LPIPS uses 2,048 matched COCO prompts and 2048² adapters. Timings predate 2048² fine-tuning and use one H100, batch 1, cached text and no VAE decoding. [All results](docs/RESULTS.md) · [Bridge comparison](https://wenboluu.github.io/hilberta/#ablation)
 
 ## Quick start
 
@@ -65,7 +65,7 @@ python -m hilberta.generate --method full \
 
 For trained inference, replace `--allow-untrained` with `--adapter path/to/adapter.pt` and use a new output directory. The default is **1024², 4 tiles, K1**. Match `--tiles 16 --k 3` or `--resolution 2048` to your adapter.
 
-See the [reproduction guide](docs/REPRODUCE.md) for teacher caching, LoRA training and evaluation across all four [configurations](configs/).
+[Reproduce training and evaluation](docs/REPRODUCE.md) · [Run the four-tile ablation](docs/REPRODUCE.md#four-tile-ablation)
 
 ## Citation
 

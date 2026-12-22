@@ -28,6 +28,7 @@
     </div>
     <p>We froze the BF16 base model and trained FP32 LoRA weights with rank and alpha 32. Each run used Flex64, AdamW, 100 warm-up updates and one epoch at global batch 64.</p>
     <p>The loss measures the mean squared error between the sparse model’s velocity prediction and the cached Full FLUX target.</p>
+    <p>At 1024² we also trained four-tile adapters without bridges, with directed K1, and with rewired bridges. Each followed the same schedule. <a href="../index.html#ablation">Compare the four masks →</a></p>
     <h2>Evaluation data</h2>
     <p>The training and validation sets shared no COCO image IDs or identical captions. Of 2,048 validation captions, 20 matched text in an earlier diagnostic collection and one matched a separately recorded diagnostic caption ID.</p>
     <p><a href="https://github.com/wenboluu/hilberta/blob/main/docs/REPRODUCE.md">Training and evaluation commands ↗</a></p>

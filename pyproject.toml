@@ -14,7 +14,7 @@ eval = ["torchvision==0.24.0", "torch-fidelity==0.4.0", "lpips==0.1.4"]
 [tool.setuptools.packages.find]
 include = ["hilberta*"]
 [tool.setuptools.package-data]
-hilberta = ["lora_targets.json"]
+hilberta = ["lora_targets.json", "data/coco_*.csv"]
 
 [tool.ruff]
 line-length = 100

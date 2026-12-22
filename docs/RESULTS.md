@@ -11,10 +11,10 @@ HilbertA uses Flex64 for image quality and paired Triton with merged BF16 LoRA f
 | Method | FID ↓ | KID ×10³ ↓ (mean ± std) | CLIP ↑ | LPIPS ↓ | PSNR ↑ (dB) | SSIM ↑ |
 |---|---:|---:|---:|---:|---:|---:|
 | Full FLUX | 49.93 | 10.78 ± 0.82 | 0.2612 | — | — | — |
-| HilbertA 4-tile K1 | 50.28 | 11.26 ± 0.88 | 0.2611 | 0.376 | 15.63 | 0.665 |
-| HilbertA 16-tile K3 | 49.79 | 10.66 ± 0.89 | 0.2610 | 0.414 | 15.09 | 0.645 |
-| CLEAR local16 | 49.99 | 10.10 ± 0.88 | 0.2608 | 0.476 | 13.83 | 0.604 |
-| SpargeAttn top-k 0.25 | 53.68 | 9.26 ± 0.48 | 0.2466 | 0.602 | 12.35 | 0.540 |
+| HilbertA 4-tile K1 | 50.29 | 11.26 ± 0.88 | 0.2611 | 0.3755 | 15.63 | 0.6652 |
+| HilbertA 16-tile K3 | 49.79 | 10.66 ± 0.89 | 0.2610 | 0.4136 | 15.09 | 0.6452 |
+| CLEAR local16 | 49.99 | 10.10 ± 0.88 | 0.2608 | 0.4765 | 13.83 | 0.6037 |
+| SpargeAttn top-k 0.25 | 53.68 | 9.26 ± 0.48 | 0.2466 | 0.6019 | 12.35 | 0.5402 |
 
 ### 28-step denoising
 
@@ -33,10 +33,10 @@ We generated HilbertA images with paired Triton and adapters fine-tuned at 2048�
 | Method | FID ↓ | KID ×10³ ↓ (mean ± std) | CLIP ↑ | LPIPS ↓ | PSNR ↑ (dB) | SSIM ↑ |
 |---|---:|---:|---:|---:|---:|---:|
 | Full FLUX | 52.40 | 11.88 ± 0.78 | 0.2579 | — | — | — |
-| HilbertA 4-tile K1 | 53.17 | 12.45 ± 0.80 | 0.2592 | 0.376 | 15.11 | 0.742 |
-| HilbertA 16-tile K3 | 52.54 | 12.08 ± 0.84 | 0.2601 | 0.422 | 14.39 | 0.724 |
-| CLEAR local16 | 57.23 | 9.24 ± 0.49 | 0.2491 | 0.629 | 11.14 | 0.595 |
-| SpargeAttn top-k 0.25 | 54.14 | 10.55 ± 0.51 | 0.2577 | 0.542 | 12.33 | 0.640 |
+| HilbertA 4-tile K1 | 53.17 | 12.45 ± 0.80 | 0.2592 | 0.3759 | 15.11 | 0.7419 |
+| HilbertA 16-tile K3 | 52.54 | 12.08 ± 0.84 | 0.2601 | 0.4221 | 14.39 | 0.7238 |
+| CLEAR local16 | 57.23 | 9.24 ± 0.49 | 0.2491 | 0.6291 | 11.14 | 0.5953 |
+| SpargeAttn top-k 0.25 | 54.14 | 10.55 ± 0.50 | 0.2577 | 0.5418 | 12.33 | 0.6401 |
 
 ### 28-step denoising
 
@@ -47,6 +47,23 @@ We generated HilbertA images with paired Triton and adapters fine-tuned at 2048�
 | HilbertA 16-tile K3 | 17.65 | 1.81× |
 | CLEAR local16 | 21.60 | 1.48× |
 | SpargeAttn top-k 0.25 | 20.11 | 1.59× |
+
+## Four-tile ablation
+
+At 1024², we trained one rank-32 adapter per mask on the same 114,688 records for 1,792 updates. The four runs share the same COCO prompts and initial latents at evaluation.
+
+| Bridge rule | Extra scores | Misses | Train MSE ↓ | LPIPS ↓ | PSNR ↑ | SSIM ↑ | FID ↓ | KID ×10³ ↓ | CLIP ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| No bridge | 0% | 1,344 | 0.04861 | 0.4050 | 15.20 | 0.6493 | 49.11 | 10.18 ± 0.83 | 0.2606 |
+| Rewired | 4.053% | 1,344 | 0.04420 | 0.3946 | 15.34 | 0.6537 | 49.14 | 10.15 ± 0.87 | 0.2603 |
+| Directed K1 | 3.418% | 224 | 0.03335 | 0.3796 | 15.58 | 0.6630 | 50.03 | 10.97 ± 0.90 | 0.2608 |
+| Reciprocal K1 | 4.053% | 16 | 0.03044 | 0.3755 | 15.63 | 0.6652 | 50.29 | 11.26 ± 0.88 | 0.2611 |
+
+Extra scores are relative to image-only tile attention. Misses count directed horizontal and vertical neighbor links outside the mask, summed over four phases. Training MSE averages the final 100 updates.
+
+Rewiring preserves each block’s connection count into each tile and changes its partners. At the same budget, reciprocal K1 reduces LPIPS by 0.0191 versus rewiring (95% paired bootstrap interval 0.0165–0.0217 over 2,048 prompts).
+
+[Inspect the masks](https://wenboluu.github.io/hilberta/#ablation) · [Reproduce the ablation](REPRODUCE.md#four-tile-ablation)
 
 ## Resolution scaling
 

@@ -6,17 +6,18 @@ Follow the [README](README.md) for installation and the [reproduction guide](doc
 
 | Task | Files |
 |---|---|
-| Composite Hilbert order, sliding and bridges | `hilberta/geometry.py`, `plan.py`, `bridge_k.py` |
+| Composite Hilbert order, sliding and bridges | `hilberta/geometry.py`, `plan.py`, `bridge_k.py`, `ablations.py` |
+| Four-tile controls, COCO manifests and paired comparisons | `ablations.py`, `coco.py`, `compare.py` |
 | Paired Triton inference | `paired_kernel.py`, `paired_metadata.py`, `sparse_kernel.py` |
 | FLUX integration and persistent layout | `flux_adapter.py`, `sampling_layout.py` |
-| FlexAttention, teacher caching and training | `flex_sparse.py`, `cache.py`, `train.py`, `runtime.py` |
+| COCO splits, teacher caching and training | `coco.py`, `cache.py`, `flex_sparse.py`, `train.py`, `runtime.py` |
 | Generation, evaluation and kernel timing | `generate.py`, `evaluate.py`, `benchmark.py` |
 
 The default is FLUX.1-dev at 1024² with 4 tiles and reciprocal K1 bridges. Match the adapter to its [configuration](configs/). Use `--method full` for the baseline and `--allow-untrained` for a sparse smoke test.
 
 - Preserve token identity and RoPE coordinates across permutations. Keep the four sliding phases and global text attention.
 - K limits external blocks selected before reciprocal closure. Tile and bridge keys share one softmax per query.
-- Training packs Q/K/V per layer with Flex64. Inference merges LoRA weights and keeps the image layout across sampling.
+- Training and [1024² ablations](docs/REPRODUCE.md#four-tile-ablation) use Flex64 with unmerged LoRA. Default inference merges LoRA and keeps the image layout across sampling.
 
 ## Running experiments
 

@@ -347,7 +347,7 @@ function tradeoffs(rows, res, metric, frontier) {
   detail.hidden = true;
   const wide = res === '2048';
   const [title, scale, precision, digits] = {
-    4: ['LPIPS', [.65, .55, .45, .35], 2, 3],
+    4: ['LPIPS', [.65, .55, .45, .35], 2, 4],
     0: ['FID', wide ? [58, 56, 54, 52] : [55, 53, 51, 49], 0, 2],
     3: ['CLIP', [.245, .251, .257, .263], 3, 4]
   }[metric];
@@ -422,8 +422,8 @@ function results(data) {
   const drawPlot = () => tradeoffs(data.quality[resolution], resolution, measure, frontier);
   const compact = matchMedia('(max-width: 900px)');
   const metrics = [
-    ['Time ↓', 7, 2, -1], ['Speedup ↑', 7, 2, -1], ['LPIPS ↓', 4, 3, -1],
-    ['PSNR ↑', 5, 2, 1], ['SSIM ↑', 6, 3, 1], ['FID ↓', 0, 2, -1],
+    ['Time ↓', 7, 2, -1], ['Speedup ↑', 7, 2, -1], ['LPIPS ↓', 4, 4, -1],
+    ['PSNR ↑', 5, 2, 1], ['SSIM ↑', 6, 4, 1], ['FID ↓', 0, 2, -1],
     ['KID ×10³ ↓', 1, 2, -1], ['CLIP ↑', 3, 4, 1]
   ];
   const table = $('#quality');

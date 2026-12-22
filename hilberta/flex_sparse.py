@@ -53,13 +53,7 @@ _compiled = torch.compile(flex_attention, dynamic=False, fullgraph=True)
 
 def block_adjacency(plan, phase):
     """Bool [blocks, blocks] in the plan's physical layout; global rows see everything."""
-    p = plan.phases[phase]
-    nb, g = plan.total_tokens // plan.block_size, plan.global_tokens // plan.block_size
-    adj = torch.zeros((nb, nb), dtype=torch.bool)
-    adj[:g] = True
-    for row, count in enumerate(p.kv_counts.tolist()):
-        adj[g + row, p.kv_indices[row, :count].long()] = True
-    return adj
+    return plan.block_adjacency(phase)
 
 
 def build_block_mask(adj, device, block_size=64, mask_block=64):

@@ -1,0 +1,91 @@
+/* The first layer stays still. Only the endpoints and active row change. */
+#ablation { margin-top: calc(.84 * var(--space)) }
+#ablation figure {
+  display: grid; align-items: center; grid-template-columns: 41% 51%; gap: 8%;
+  max-width: 780px;
+}
+.bridge-map > svg { width: 100%; background: white }
+.bridge-map image { opacity: .55; filter: saturate(.55) }
+.bridge-map rect { fill: none; stroke: white; stroke-width: 1.7px }
+.bridge-map .chosen { fill: var(--blue) }
+.bridge-map .endpoint { fill: var(--bridge) }
+.bridge-map path { fill: none; stroke: white; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round }
+.bridge-map .shaft { stroke: var(--ink); stroke-width: 4.5 }
+.bridge-key {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-top: 14px; color: var(--muted); font-size: 14px;
+}
+.bridge-choices tr { position: relative }
+.bridge-choices th, .bridge-choices td { padding: 12px 10px }
+.bridge-choices tbody tr:hover { background: var(--paper) }
+.bridge-choices button { font-weight: 560 }
+.bridge-choices button::after { content: ""; position: absolute; inset: 0 }
+.bridge-choices tbody tr:has([aria-pressed="true"]) { color: var(--accent); background: var(--light) }
+.bridge-choices tbody tr:has([aria-pressed="true"]) th { box-shadow: inset 3px 0 var(--blue) }
+.bridge-choices tbody tr:has([aria-pressed="true"]) td { font-weight: 620 }
+.bridge-action { min-height: 4.7em; font-size: 16px; line-height: 1.52; margin-top: 20px; color: #354354 }
+#ablation details { margin-top: 20px; font-size: 15px }
+#ablation details :is(th, td) { padding: 9px 5px }
+#ablation details td { color: var(--ink) }
+#ablation details .best { color: var(--accent) }
+
+/* The reference and both comparisons share a single zoom origin. */
+#gallery { margin-block: var(--space) }
+#gallery h2 { font-size: clamp(29px, 3.4vw, 38px) }
+.gallery-nav, .gallery-footer { display: flex; align-items: center; justify-content: center }
+.gallery-nav {
+  gap: 18px; margin-block: 22px 12px; min-height: 3em;
+  font-size: clamp(16px, 1.7vw, 18px); color: #354354; text-align: center; line-height: 1.4;
+}
+.gallery-nav p { max-width: 650px }
+.gallery-nav button { flex: none; width: 38px; height: 38px; border-radius: 50%; font-size: 22px }
+.gallery-nav button:hover { background: var(--light); color: var(--accent) }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6%; text-align: center }
+.gallery-grid h3, .gallery-grid select {
+  max-width: 100%; margin: 0 0 8px; font: 570 15px/36px Inter, sans-serif;
+  letter-spacing: -.02em; height: 36px; vertical-align: middle;
+}
+.gallery-grid select { cursor: pointer; color: var(--accent); border: 0; background: transparent }
+.sample-zoom {
+  display: block; width: 100%; aspect-ratio: 1; overflow: hidden;
+  background: var(--paper); cursor: zoom-in;
+}
+.sample-zoom img { width: 100%; height: 100%; transform-origin: var(--focus); pointer-events: none }
+.magnified .sample-zoom { cursor: zoom-out }
+.magnified .sample-zoom img { transform: scale(3) }
+.gallery-footer {
+  margin-top: 14px; color: var(--muted); font-size: 14px; gap: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.zoom-toggle { display: flex; align-items: center; color: var(--accent); font-weight: 560; min-height: 36px }
+.zoom-toggle[aria-pressed=true] path { d: path("M15 15l6 6M7 10h6") }
+.gallery-info, #gallery [role=status] { color: var(--muted); text-align: center; margin-top: 6px; font-size: 13px }
+
+@media (max-width: 810px) {
+  #ablation figure { grid-template-columns: 40% 55%; gap: 5% }
+  .bridge-choices th, .bridge-choices td { padding: 10px 7px }
+  .bridge-action { font-size: 15px; margin-top: 14px }
+  .gallery-grid h3, .gallery-grid select { font-size: 13px }
+}
+@media (max-width: 680px) {
+  #ablation figure { display: block; max-width: 420px; margin-bottom: 18px }
+  .bridge-map { margin: auto; max-width: min(70vw, 270px) }
+  .bridge-key { margin-top: 10px; font-size: 13px }
+  .bridge-choices { margin-top: 8px }
+  .bridge-choices table { font-size: 14px }
+  .bridge-choices th, .bridge-choices td { padding: 9px 8px }
+  .bridge-choices th[scope=col] { font-size: 12px }
+  #ablation details { font-size: 14px }
+  #ablation details :is(th, td) { padding: 8px 2px }
+  #ablation details :is(table, th) { font-size: clamp(10px, 3vw, 13px) }
+  .gallery-nav { margin-block: 18px 8px; gap: 6px; min-height: 4.2em }
+  .gallery-grid h3, .gallery-grid select { font-size: clamp(11px, 3.1vw, 14px); margin-bottom: 0 }
+  .gallery-footer { font-size: 13px; gap: 14px }
+  .gallery-info { font-size: 12px }
+  .magnified .sample-zoom img { transform: scale(4) }
+}
+@media (max-width: 370px) {
+  .bridge-choices table { font-size: 13px }
+  .bridge-choices th, .bridge-choices td { padding-inline: 6px }
+  .gallery-grid h3, .gallery-grid select { font-size: 10px }
+}

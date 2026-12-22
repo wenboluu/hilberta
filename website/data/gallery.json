@@ -1,0 +1,264 @@
+{
+  "items": [
+    {
+      "id": "coco_evaluation_738548",
+      "prompt": "A man flying through he air while riding ",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-01-full.webp",
+          "rec1": "assets/gallery/1024-01-rec1.webp",
+          "rec3": "assets/gallery/1024-01-rec3.webp",
+          "clear": "assets/gallery/1024-01-clear.webp",
+          "sparge": "assets/gallery/1024-01-sparge.webp",
+          "base": "assets/gallery/1024-01-base.webp",
+          "dir1": "assets/gallery/1024-01-dir1.webp",
+          "rewire": "assets/gallery/1024-01-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-01-full.webp",
+          "rec1": "assets/gallery/2048-01-rec1.webp",
+          "rec3": "assets/gallery/2048-01-rec3.webp",
+          "clear": "assets/gallery/2048-01-clear.webp",
+          "sparge": "assets/gallery/2048-01-sparge.webp",
+          "transfer4": "assets/gallery/2048-01-transfer4.webp",
+          "transfer16": "assets/gallery/2048-01-transfer16.webp"
+        }
+      }
+    },
+    {
+      "id": "coco_evaluation_25538",
+      "prompt": "A crowd of people gathering and flying kites",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-02-full.webp",
+          "rec1": "assets/gallery/1024-02-rec1.webp",
+          "rec3": "assets/gallery/1024-02-rec3.webp",
+          "clear": "assets/gallery/1024-02-clear.webp",
+          "sparge": "assets/gallery/1024-02-sparge.webp",
+          "base": "assets/gallery/1024-02-base.webp",
+          "dir1": "assets/gallery/1024-02-dir1.webp",
+          "rewire": "assets/gallery/1024-02-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-02-full.webp",
+          "rec1": "assets/gallery/2048-02-rec1.webp",
+          "rec3": "assets/gallery/2048-02-rec3.webp",
+          "clear": "assets/gallery/2048-02-clear.webp",
+          "sparge": "assets/gallery/2048-02-sparge.webp",
+          "transfer4": "assets/gallery/2048-02-transfer4.webp",
+          "transfer16": "assets/gallery/2048-02-transfer16.webp"
+        }
+      }
+    },
+    {
+      "id": "coco_evaluation_625142",
+      "prompt": "a brown horse in the field gazing around",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-03-full.webp",
+          "rec1": "assets/gallery/1024-03-rec1.webp",
+          "rec3": "assets/gallery/1024-03-rec3.webp",
+          "clear": "assets/gallery/1024-03-clear.webp",
+          "sparge": "assets/gallery/1024-03-sparge.webp",
+          "base": "assets/gallery/1024-03-base.webp",
+          "dir1": "assets/gallery/1024-03-dir1.webp",
+          "rewire": "assets/gallery/1024-03-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-03-full.webp",
+          "rec1": "assets/gallery/2048-03-rec1.webp",
+          "rec3": "assets/gallery/2048-03-rec3.webp",
+          "clear": "assets/gallery/2048-03-clear.webp",
+          "sparge": "assets/gallery/2048-03-sparge.webp",
+          "transfer4": "assets/gallery/2048-03-transfer4.webp",
+          "transfer16": "assets/gallery/2048-03-transfer16.webp"
+        }
+      }
+    },
+    {
+      "id": "coco_evaluation_588291",
+      "prompt": "An old refrigerator sitting in a room ",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-04-full.webp",
+          "rec1": "assets/gallery/1024-04-rec1.webp",
+          "rec3": "assets/gallery/1024-04-rec3.webp",
+          "clear": "assets/gallery/1024-04-clear.webp",
+          "sparge": "assets/gallery/1024-04-sparge.webp",
+          "base": "assets/gallery/1024-04-base.webp",
+          "dir1": "assets/gallery/1024-04-dir1.webp",
+          "rewire": "assets/gallery/1024-04-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-04-full.webp",
+          "rec1": "assets/gallery/2048-04-rec1.webp",
+          "rec3": "assets/gallery/2048-04-rec3.webp",
+          "clear": "assets/gallery/2048-04-clear.webp",
+          "sparge": "assets/gallery/2048-04-sparge.webp",
+          "transfer4": "assets/gallery/2048-04-transfer4.webp",
+          "transfer16": "assets/gallery/2048-04-transfer16.webp"
+        }
+      }
+    },
+    {
+      "id": "coco_evaluation_380717",
+      "prompt": "A bridge over water with buildings and clock tower in the background.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-05-full.webp",
+          "rec1": "assets/gallery/1024-05-rec1.webp",
+          "rec3": "assets/gallery/1024-05-rec3.webp",
+          "clear": "assets/gallery/1024-05-clear.webp",
+          "sparge": "assets/gallery/1024-05-sparge.webp",
+          "base": "assets/gallery/1024-05-base.webp",
+          "dir1": "assets/gallery/1024-05-dir1.webp",
+          "rewire": "assets/gallery/1024-05-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-05-full.webp",
+          "rec1": "assets/gallery/2048-05-rec1.webp",
+          "rec3": "assets/gallery/2048-05-rec3.webp",
+          "clear": "assets/gallery/2048-05-clear.webp",
+          "sparge": "assets/gallery/2048-05-sparge.webp",
+          "transfer4": "assets/gallery/2048-05-transfer4.webp",
+          "transfer16": "assets/gallery/2048-05-transfer16.webp"
+        }
+      }
+    },
+    {
+      "id": "coco_evaluation_9919",
+      "prompt": "An airplane is ascending into the white sky",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-06-full.webp",
+          "rec1": "assets/gallery/1024-06-rec1.webp",
+          "rec3": "assets/gallery/1024-06-rec3.webp",
+          "clear": "assets/gallery/1024-06-clear.webp",
+          "sparge": "assets/gallery/1024-06-sparge.webp",
+          "base": "assets/gallery/1024-06-base.webp",
+          "dir1": "assets/gallery/1024-06-dir1.webp",
+          "rewire": "assets/gallery/1024-06-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-06-full.webp",
+          "rec1": "assets/gallery/2048-06-rec1.webp",
+          "rec3": "assets/gallery/2048-06-rec3.webp",
+          "clear": "assets/gallery/2048-06-clear.webp",
+          "sparge": "assets/gallery/2048-06-sparge.webp",
+          "transfer4": "assets/gallery/2048-06-transfer4.webp",
+          "transfer16": "assets/gallery/2048-06-transfer16.webp"
+        }
+      }
+    },
+    {
+      "id": "coco_evaluation_683761",
+      "prompt": "A man is standing on a snowy hills with his skiis.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-07-full.webp",
+          "rec1": "assets/gallery/1024-07-rec1.webp",
+          "rec3": "assets/gallery/1024-07-rec3.webp",
+          "clear": "assets/gallery/1024-07-clear.webp",
+          "sparge": "assets/gallery/1024-07-sparge.webp",
+          "base": "assets/gallery/1024-07-base.webp",
+          "dir1": "assets/gallery/1024-07-dir1.webp",
+          "rewire": "assets/gallery/1024-07-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-07-full.webp",
+          "rec1": "assets/gallery/2048-07-rec1.webp",
+          "rec3": "assets/gallery/2048-07-rec3.webp",
+          "clear": "assets/gallery/2048-07-clear.webp",
+          "sparge": "assets/gallery/2048-07-sparge.webp",
+          "transfer4": "assets/gallery/2048-07-transfer4.webp",
+          "transfer16": "assets/gallery/2048-07-transfer16.webp"
+        }
+      }
+    },
+    {
+      "id": "coco_evaluation_127483",
+      "prompt": "A woman entering the ocean with a surfboard",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-08-full.webp",
+          "rec1": "assets/gallery/1024-08-rec1.webp",
+          "rec3": "assets/gallery/1024-08-rec3.webp",
+          "clear": "assets/gallery/1024-08-clear.webp",
+          "sparge": "assets/gallery/1024-08-sparge.webp",
+          "base": "assets/gallery/1024-08-base.webp",
+          "dir1": "assets/gallery/1024-08-dir1.webp",
+          "rewire": "assets/gallery/1024-08-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-08-full.webp",
+          "rec1": "assets/gallery/2048-08-rec1.webp",
+          "rec3": "assets/gallery/2048-08-rec3.webp",
+          "clear": "assets/gallery/2048-08-clear.webp",
+          "sparge": "assets/gallery/2048-08-sparge.webp",
+          "transfer4": "assets/gallery/2048-08-transfer4.webp",
+          "transfer16": "assets/gallery/2048-08-transfer16.webp"
+        }
+      }
+    },
+    {
+      "id": "coco_evaluation_622846",
+      "prompt": "A small broccoli plant is shown growing among pine needles.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-09-full.webp",
+          "rec1": "assets/gallery/1024-09-rec1.webp",
+          "rec3": "assets/gallery/1024-09-rec3.webp",
+          "clear": "assets/gallery/1024-09-clear.webp",
+          "sparge": "assets/gallery/1024-09-sparge.webp",
+          "base": "assets/gallery/1024-09-base.webp",
+          "dir1": "assets/gallery/1024-09-dir1.webp",
+          "rewire": "assets/gallery/1024-09-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-09-full.webp",
+          "rec1": "assets/gallery/2048-09-rec1.webp",
+          "rec3": "assets/gallery/2048-09-rec3.webp",
+          "clear": "assets/gallery/2048-09-clear.webp",
+          "sparge": "assets/gallery/2048-09-sparge.webp",
+          "transfer4": "assets/gallery/2048-09-transfer4.webp",
+          "transfer16": "assets/gallery/2048-09-transfer16.webp"
+        }
+      }
+    },
+    {
+      "id": "coco_evaluation_242733",
+      "prompt": "a living room filled with some balloons and a bookshelf ",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-10-full.webp",
+          "rec1": "assets/gallery/1024-10-rec1.webp",
+          "rec3": "assets/gallery/1024-10-rec3.webp",
+          "clear": "assets/gallery/1024-10-clear.webp",
+          "sparge": "assets/gallery/1024-10-sparge.webp",
+          "base": "assets/gallery/1024-10-base.webp",
+          "dir1": "assets/gallery/1024-10-dir1.webp",
+          "rewire": "assets/gallery/1024-10-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-10-full.webp",
+          "rec1": "assets/gallery/2048-10-rec1.webp",
+          "rec3": "assets/gallery/2048-10-rec3.webp",
+          "clear": "assets/gallery/2048-10-clear.webp",
+          "sparge": "assets/gallery/2048-10-sparge.webp",
+          "transfer4": "assets/gallery/2048-10-transfer4.webp",
+          "transfer16": "assets/gallery/2048-10-transfer16.webp"
+        }
+      }
+    }
+  ]
+}

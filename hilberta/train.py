@@ -8,7 +8,7 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 from diffusers import FluxTransformer2DModel, FluxPipeline
 from peft.utils import get_peft_model_state_dict, set_peft_model_state_dict
 from .runtime import MODEL, REVISION, add_lora, load_adapter, atomic_save
-from .bridge_k import bridge_k_plan
+from .ablations import ABLATIONS, check_adapter, experiment_plan
 from .flex_sparse import flex_plan_attention
 
 
@@ -19,17 +19,25 @@ class Records:
         self.obj = None
         self.text = None
         protocols = []
+        indices = []
         for idx in sorted(Path(root).glob("shard-*/index.json")):
             protocol = json.loads((idx.parent / "protocol.json").read_text())
             protocols.append(protocol)
-            self.entries.extend(
-                (idx.parent / r["file"], r["step"]) for r in json.loads(idx.read_text())
-            )
+            for r in json.loads(idx.read_text()):
+                self.entries.append((idx.parent / r["file"], r["step"]))
+                if "prompt_count" in protocol:
+                    indices.append(r["index"])
         if not self.entries:
             raise ValueError("No completed shards found")
         if any(x != protocols[0] for x in protocols):
             raise ValueError("Cache shards use different protocols")
         self.protocol = protocols[0]
+        if "prompt_count" in self.protocol:
+            n = self.protocol["prompt_count"] * len(self.protocol["seeds"]) * self.protocol["steps"]
+            if len(protocols) != self.protocol["shards"] or sorted(indices) != list(range(n)):
+                raise ValueError("Incomplete or duplicated teacher cache")
+            # Shards are interleaved by prompt. Shuffle the same canonical order on every run.
+            self.entries = [r for _, r in sorted(zip(indices, self.entries))]
         self.signature = hashlib.sha256(
             json.dumps(
                 {
@@ -58,10 +66,32 @@ def epoch_order(n, seed, epoch):
     return torch.randperm(n, generator=torch.Generator().manual_seed(seed + epoch)).tolist()
 
 
+@contextlib.contextmanager
+def flex64_backward():
+    """Keep a valid 64x64 launch on Hopper under PyTorch 2.9."""
+    from torch._inductor.choices import InductorChoices
+    from torch._inductor.template_heuristics.triton import FlexConfig
+
+    original = InductorChoices.get_flex_attention_bwd_configs
+
+    def choices(self, *args, **kwargs):
+        # Inductor checks divisibility before applying the requested block sizes.
+        configs = original(self, *args, **kwargs)
+        valid = [c for c in configs if 64 % c.block_m == 64 % c.block_n == 0]
+        return valid or [FlexConfig(64, 64, 2, 4)]
+
+    InductorChoices.get_flex_attention_bwd_configs = choices
+    try:
+        yield
+    finally:
+        InductorChoices.get_flex_attention_bwd_configs = original
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cache", required=True)
     p.add_argument("--config", required=True)
+    p.add_argument("--ablation", choices=ABLATIONS, help="1024² four-tile bridge control")
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--model", default=MODEL)
     p.add_argument("--revision", default=REVISION)
@@ -74,8 +104,13 @@ def main():
     a = p.parse_args()
     if a.resume and a.init_adapter:
         p.error("Choose resume OR init-adapter")
+    if a.ablation and a.init_adapter:
+        p.error("Each bridge control starts from base FLUX")
     if a.save_every < 1:
         p.error("--save-every must be positive")
+    cfg = json.loads(Path(a.config).read_text())
+    plan, topology = experiment_plan(cfg["tiles"], cfg["bridge_k"], cfg["resolution"], a.ablation)
+    cfg.update(topology)
     local = int(os.environ.get("LOCAL_RANK", 0))
     world = int(os.environ.get("WORLD_SIZE", 1))
     rank = int(os.environ.get("RANK", 0))
@@ -83,7 +118,6 @@ def main():
     device = f"cuda:{local}"
     if world > 1:
         dist.init_process_group("nccl")
-    cfg = json.loads(Path(a.config).read_text())
     data = Records(a.cache)
     if cfg["shared"] or cfg["rank"] != 32 or cfg["alpha"] != 32:
         raise ValueError("Release uses no shared, rank/alpha32")
@@ -103,14 +137,17 @@ def main():
     if a.output.exists() and any(a.output.iterdir()) and not a.resume:
         raise ValueError("Use a new output directory")
     a.output.mkdir(parents=True, exist_ok=True)
-    torch.manual_seed(a.seed)
-    random.seed(a.seed)
+    torch.manual_seed(a.seed + rank)
+    random.seed(a.seed + rank)
+    torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = False
     model = FluxTransformer2DModel.from_pretrained(
         a.model, revision=a.revision, subfolder="transformer", torch_dtype=torch.bfloat16
     ).to(device)
     model.requires_grad_(False)
     if a.init_adapter:
-        load_adapter(model, a.init_adapter)
+        ck = load_adapter(model, a.init_adapter)
+        check_adapter(ck.get("config", {}), dict(topology, resolution=1024))
+        del ck
     else:
         add_lora(model)
     params = [x for x in model.parameters() if x.requires_grad]
@@ -132,6 +169,7 @@ def main():
         microbatch=a.microbatch,
         accum=a.accum,
         seed=a.seed,
+        precision="bf16_base_fp32_lora",
         model=a.model,
         revision=a.revision,
     )
@@ -146,8 +184,17 @@ def main():
         torch.cuda.set_rng_state(ck["rng"][rank]["cuda"])
     model.enable_gradient_checkpointing()
     model.train()
-    wrapped = DDP(model, device_ids=[local], broadcast_buffers=False) if world > 1 else model
-    plan = bridge_k_plan(cfg["tiles"], cfg["bridge_k"], False, grid_size=cfg["resolution"] // 16)
+    wrapped = (
+        DDP(
+            model,
+            device_ids=[local],
+            broadcast_buffers=False,
+            gradient_as_bucket_view=True,
+            bucket_cap_mb=64,
+        )
+        if world > 1
+        else model
+    )
     img_ids = FluxPipeline._prepare_latent_image_ids(
         1, cfg["resolution"] // 16, cfg["resolution"] // 16, device, torch.bfloat16
     )
@@ -180,7 +227,7 @@ def main():
             )
 
     # Keep the attention context alive during checkpoint recomputation/backward.
-    with flex_plan_attention(model, plan, 64):
+    with flex64_backward(), flex_plan_attention(model, plan, 64):
         for epoch in range(start // updates_per_epoch, cfg["epochs"]):
             order = epoch_order(len(data), a.seed, epoch)
             begin = start % updates_per_epoch if epoch == start // updates_per_epoch else 0
@@ -215,7 +262,7 @@ def main():
                         if world > 1 and accum < a.accum - 1
                         else contextlib.nullcontext()
                     )
-                    with sync, torch.autocast("cuda", dtype=torch.bfloat16):
+                    with sync:
                         pred = wrapped(**inputs)[0]
                         loss = (pred.float() - target.float()).square().mean()
                         if not torch.isfinite(loss):

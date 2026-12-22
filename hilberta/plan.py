@@ -67,18 +67,23 @@ class AttentionPlan:
             phases=tuple(p.to(device) for p in self.phases),
         )
 
-    def dense_mask(self, phase, device=None):
-        """Explicit physical-identity mask for correctness only."""
+    def block_adjacency(self, phase):
+        """Physical query/key block pairs, including the global prefix."""
         p = self.phases[phase % 4]
-        device = p.kv_indices.device if device is None else device
         total = self.total_tokens // self.block_size
         glob = self.global_tokens // self.block_size
         blocks = torch.zeros(total, total, dtype=torch.bool)
         blocks[:glob] = True
         for q, (row, count) in enumerate(zip(p.kv_indices.cpu(), p.kv_counts.cpu().tolist())):
             blocks[glob + q, row[:count].long()] = True
+        return blocks
+
+    def dense_mask(self, phase, device=None):
+        """Explicit physical-identity mask for correctness only."""
+        device = self.image_order.device if device is None else device
         return (
-            blocks.repeat_interleave(self.block_size, 0)
+            self.block_adjacency(phase)
+            .repeat_interleave(self.block_size, 0)
             .repeat_interleave(self.block_size, 1)
             .to(device)
         )

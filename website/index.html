@@ -13,13 +13,14 @@
   <link rel="stylesheet" href="assets/motion.css">
   <link rel="stylesheet" href="assets/story.css">
   <link rel="stylesheet" href="assets/gpu.css">
+  <link rel="stylesheet" href="assets/comparison.css">
   <script>
     // Select the reading path before the first paint, including direct links.
     const defaultReading = 'story';
     function readingPath() {
       const id = location.hash.slice(1);
       if (['story', 'beak', 'beak-demo', 'growth', 'budget', 'neighbors', 'layout', 'memory', 'gpu', 'ordering', 'open-gpu', 'open-ordering',
-           'path-order', 'curves', 'propagation', 'examples', 'direct', 'deployment'].includes(id)) return 'story';
+           'path-order', 'curves', 'propagation', 'examples', 'direct', 'ablation', 'deployment'].includes(id)) return 'story';
       if (id === 'tldr') return 'tldr';
       return history.state?.reading || document.documentElement.dataset.reading || defaultReading;
     }
@@ -31,6 +32,8 @@
   <script defer src="assets/opening.js"></script>
   <script defer src="assets/motion.js"></script>
   <script defer src="assets/site.js"></script>
+  <script defer src="assets/bridges.js"></script>
+  <script defer src="assets/gallery.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -57,6 +60,7 @@
       <img width="28" height="28" src="assets/icon.svg" alt="">ICML 2026
     </a>
     <a href="#overview" class="wide">Method</a>
+    <a href="#gallery" class="wide">Samples</a>
     <a href="#results">Results</a>
     <a href="#scaling" class="wide">Scaling</a>
     <a href="https://github.com/wenboluu/hilberta"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
@@ -339,8 +343,8 @@
       <h2>Which neighbors never meet?</h2>
       <p>Trace the signal from <a href="#reach" id="trace-origin">row 4, column 3</a>. It reaches the block below in layer three, yet the two blocks <strong>never share a tile</strong>.</p>
       <p>Across four sliding phases on this 64 × 64 grid, 32 of the 8,064 horizontal and vertical neighbor pairs never share a tile.</p>
-      <p>The <a href="https://proceedings.mlr.press/v306/zheng26m.html">ICML paper</a> gives all tiles access to a shared region in the image center. Our later FLUX implementation replaces that region with direct, two-way connections called <strong>block bridges</strong>.</p>
-      <p>With <strong>K1</strong>, each boundary block picks the block across the cut that shares the most grid edges with it. Each link works both ways, so several blocks can connect to the same one.</p>
+      <p>A <strong class="orange">block bridge</strong> lets all 64 tokens in one block attend to all 64 tokens in a neighboring block across a tile boundary.</p>
+      <p>With <strong>K1</strong>, each boundary block picks one neighbor across the cut. If several qualify, the first in that layer’s sliding order wins. We then add the reverse links so both blocks can read each other.</p>
     </section>
 
     <section class="wrap concept" id="method">
@@ -381,11 +385,10 @@
         </figcaption>
       </figure>
       <details class="short-only">
-        <summary>From the paper to FLUX.1-dev</summary>
-        <p>The <a href="https://proceedings.mlr.press/v306/zheng26m.html">ICML paper</a> uses a shared image region. The FLUX extension shown here replaces it with two-way bridges. Text stays globally connected.</p>
-        <p>The macaw is an illustration generated for the 4 × 4 example. It has 256 ordered attention entries including self-attention and 24 distinct horizontal or vertical neighbor pairs. Select a tile to trace its patches through memory and the attention mask.</p>
-        <p>The 1024² FLUX example uses 64 blocks of 64 tokens each. Select a query to highlight its mask row. The order stays fixed as the four offsets repeat.</p>
-        <p>With K1, each boundary block picks at most one external block. Adding the reverse links can give a block several neighbors.</p>
+        <summary>How do the bridges work?</summary>
+        <p>At 1024², FLUX uses 64 image blocks of 64 tokens each. Select a query to highlight its mask row. Text stays globally connected.</p>
+        <p>With K1, each boundary block chooses one neighbor across a cut. Adding reverse links can give a block several neighbors.</p>
+        <p><a href="#ablation">Compare bridge patterns →</a></p>
       </details>
     </section>
 
@@ -393,11 +396,85 @@
       <p>In layer one, 15 two-way bridges add 30 directed block pairs, bringing the total from 1,024 to 1,054. Text attention stays global.</p>
       <p>With K1, all 8,064 neighboring token pairs on this grid have a direct, two-way attention link in at least one of the four layers.</p>
     </div>
+
+    <section class="story-only" id="ablation">
+      <div class="prose">
+        <h2>Does it matter where the bridges go?</h2>
+        <p>Keep the same four tiles. What if we move each bridge to a different block in the same destination tile? We can change <strong>who reads whom</strong> while keeping the number of attention scores fixed.</p>
+      </div>
+      <figure class="wide-figure" aria-label="bridge patterns">
+        <div class="bridge-map">
+          <svg viewBox="0 0 400 400" role="img" aria-label="The four tiles in layer one"></svg>
+          <div class="bridge-key"><span class="player"></span><span>Layer 1 · Query → Key</span></div>
+        </div>
+        <div class="bridge-choices">
+          <table>
+            <caption class="sr">Select a pattern to see the bridges at the blue block in the first layer</caption>
+            <thead><tr><th scope="col">Pattern</th><th scope="col">Extra scores</th><th scope="col">LPIPS ↓</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="bridge-action"></p>
+        </div>
+      </figure>
+      <div class="prose">
+        <p>Rewired and reciprocal bridges both add <strong>4.05% more image attention scores</strong>. Connecting neighbors lowers LPIPS from <strong>0.3946 to 0.3755</strong> across 2,048 prompts at 1024². Lower LPIPS means a closer match to Full FLUX.</p>
+        <details>
+          <summary>Paired comparisons and other metrics</summary>
+          <p>We trained a separate rank-32 LoRA adapter for each pattern for 1,792 updates. We evaluated 2,048 matched COCO prompts at 1024² using 28 steps and seed 2707. Extra scores are relative to sliding tiles alone, averaged equally over the four phases.</p>
+          <p>Rewiring shifts the endpoints within each tile pair. It preserves two-way links and each block’s link count into every other tile. The new partners never share a side.</p>
+          <p>How often do neighbors miss each other? Count each direction separately in each layer. Across four layers, the two spatial patterns reduce missed links from 1,344 to 224 with directed K1 and to 16 with reciprocal K1. Rewiring leaves all 1,344 misses in place.</p>
+          <table id="bridge-pairs">
+            <caption class="sr">Lower LPIPS for reciprocal K1 compared with each alternative</caption>
+            <thead><tr><th scope="col">Compared with</th><th scope="col">LPIPS drop</th><th scope="col">95% CI</th><th scope="col">Wins</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Wins show how often reciprocal K1 gives lower LPIPS than the named alternative. We resampled the prompt pairs 10,000 times to estimate the confidence intervals.</p>
+          <table id="bridge-quality">
+            <caption class="sr">Quality by bridge pattern</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">None</th><th scope="col">Directed</th><th scope="col">Reciprocal</th><th scope="col">Rewired</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>LPIPS, PSNR and SSIM compare with Full FLUX. FID and KID compare with real COCO images. CLIP measures image–text alignment.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap narrow" id="gallery">
+      <div class="section-head">
+        <h2>Same prompt, same seed</h2>
+        <div class="switch" role="group" aria-label="Sample resolution">
+          <button data-gallery-size="1024" aria-pressed="true">1024²</button>
+          <button data-gallery-size="2048" aria-pressed="false">2048²</button>
+        </div>
+      </div>
+      <div class="gallery-nav">
+        <button type="button" aria-label="Previous prompt">←</button>
+        <p aria-live="polite"></p>
+        <button type="button" aria-label="Next prompt">→</button>
+      </div>
+      <div class="gallery-grid">
+        <div><h3>Full FLUX</h3><button type="button" class="sample-zoom" aria-label="Zoom the reference"></button></div>
+        <div><select aria-label="First comparison method"></select><button type="button" class="sample-zoom" aria-label="Zoom the first comparison"></button></div>
+        <div><select aria-label="Second comparison method"></select><button type="button" class="sample-zoom" aria-label="Zoom the second comparison"></button></div>
+      </div>
+      <div class="gallery-footer">
+        <span class="sample-index"></span>
+        <button type="button" class="zoom-toggle" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+          <span>Zoom together</span>
+        </button>
+      </div>
+      <p class="gallery-info">Ten COCO prompts selected before evaluation. Images use WebP compression for display.</p>
+      <p class="gallery-info transfer-info" hidden>At 2048², the 1K adapters reuse the 1024² weights without further training.</p>
+      <p class="sr" id="zoom-help">Activate an image to zoom all three. Move the pointer or use arrow keys to pan. Escape resets the zoom.</p>
+      <p role="status" class="note" hidden></p>
+    </section>
+
     <section class="prose story-only" id="deployment">
       <h2>Does it run faster?</h2>
-      <p>We trained rank-32 LoRA adapters to match full FLUX.1-dev predictions. We reorder the image tokens once before sampling and restore their order at the end.</p>
-      <p>During sampling, a Triton kernel scores each query against its tile and bridges with one shared softmax.</p>
-      <p>At 2048² on one H100, four tiles cut 28 steps of denoising from <strong>31.90 s to 19.83 s</strong>. Sixteen tiles took <strong>17.65 s</strong>. LPIPS to Full FLUX was 0.376 with four tiles and 0.422 with sixteen.</p>
+      <p>We trained rank-32 LoRA adapters to match Full FLUX. With four tiles we use K1. With sixteen tiles we use K3, so a block can choose up to three neighbors before we add reverse links.</p>
+      <p>We reorder the image tokens once before sampling and restore their order at the end. A Triton kernel scores each query against its tile and bridges with one shared softmax.</p>
+      <p>At 2048² on one H100, four tiles cut 28 steps of denoising from <strong>31.90 s to 19.83 s</strong>. Sixteen tiles took <strong>17.65 s</strong>. LPIPS to Full FLUX was 0.3759 with four tiles and 0.4221 with sixteen.</p>
     </section>
 
     <noscript><p class="wrap">Explore the <a href="reports/REPORT_STAGE2.html">1024² results</a> and <a href="reports/REPORT_STAGE3.html">2048² results</a> without JavaScript.</p></noscript>

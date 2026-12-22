@@ -2,28 +2,31 @@
 
 Install the [pinned environment](../README.md#quick-start), accept the [FLUX.1-dev terms](https://huggingface.co/black-forest-labs/FLUX.1-dev) and run `hf auth login`.
 
-**Release status.** The commands below run new experiments. The original prompt manifests and trained adapters are not bundled. Full-run parity with the [reported experiments](RESULTS.md) remains unverified.
-
 ## Prompt manifests
 
-Prepare `data/train.jsonl` and `data/eval.jsonl` before generating images. Use one caption per COCO image, disjoint train and validation image IDs, and a unique filename-safe `id` per row.
+Download the [COCO 2017](https://cocodataset.org/#download) train/val annotations and validation images. Rebuild the original train and evaluation splits from the [ordered ID pairs](../hilberta/data/). Each split has 2,048 distinct images and one caption per image.
+
+```bash
+python -m hilberta.coco --annotations /path/to/annotations --val-images /path/to/val2017 \
+  --output outputs/coco
+```
+
+This writes `train.jsonl`, `eval.jsonl` and RGB PNGs in `real/`. Omit `--val-images` for training only. For custom prompts, use a unique filename-safe ID per row as in the [examples](../configs/prompts.example.jsonl).
 
 ```json
 {"id":"000001","prompt":"A small boat on a calm blue sea under a clear sky."}
 ```
-
-The reported runs used 2,048 COCO train captions and 2,048 validation captions. Use [example prompts](../configs/prompts.example.jsonl) for a smoke test.
 
 ## Teacher cache
 
 Cache Full FLUX latent inputs and velocity targets for every denoising step. Each caption shares its text embeddings across seeds. At each resolution, both tile configurations use the same cache.
 
 ```bash
-python -m hilberta.cache --prompts data/train.jsonl --output cache/1024 \
+python -m hilberta.cache --prompts outputs/coco/train.jsonl --output cache/1024 \
   --resolution 1024 --seeds 2707 2708 --steps 28
 ```
 
-For N workers, add `--shard i --shards N --device cuda:i` with a distinct zero-based index per worker. Share the manifest, output root and other options. Use a fresh shard directory for each retry. Verify that every shard contains `index.json` and `protocol.json` and that the total is 2,048 × 2 × 28 = 114,688 records.
+For N workers, add `--shard i --shards N --device cuda:i` with a distinct zero-based index per worker. Share the manifest and output root. The trainer restores manifest order across shards before shuffling all 2,048 × 2 × 28 = 114,688 records.
 
 Match the model revision, resolution, guidance (7.5) and step count between caching and training. The default revision is pinned in [runtime.py](../hilberta/runtime.py).
 
@@ -63,18 +66,46 @@ For 16 tiles, replace `t4k1` with `t16k3` in the [configurations](../configs/), 
 
 ## Evaluation
 
-Generate both sets with the same prompts, seed, resolution and sampling settings. Prepare matching real COCO images as RGB PNGs in `data/coco-val-png`. All three directories must contain the same `<id>.png` filenames.
+Generate Full FLUX once per resolution. Use the same prompts, seed, resolution and sampling settings for each adapter. The [1024² quality comparisons](RESULTS.md) use Flex64 with unmerged LoRA. The default paired Triton path merges LoRA and keeps the reordered layout throughout sampling.
 
 ```bash
-python -m hilberta.generate --prompts data/eval.jsonl --method full \
-  --seed 2707 --output outputs/full
-python -m hilberta.generate --prompts data/eval.jsonl --seed 2707 \
+python -m hilberta.generate --prompts outputs/coco/eval.jsonl --method full \
+  --seed 2707 --output outputs/full-1024
+python -m hilberta.generate --prompts outputs/coco/eval.jsonl --seed 2707 --backend flex \
   --adapter outputs/train-t4k1/adapter_step001792.pt --output outputs/hilberta
-python -m hilberta.evaluate --images outputs/hilberta --teacher outputs/full \
-  --real data/coco-val-png --prompts data/eval.jsonl --output outputs/metrics.json
+python -m hilberta.evaluate --images outputs/hilberta --teacher outputs/full-1024 \
+  --real outputs/coco/real --prompts outputs/coco/eval.jsonl --output outputs/metrics.json
 ```
 
-The generation CLI uses paired Triton for sparse inference. The [results](RESULTS.md) specify the backend used for each published comparison. KID uses 100 subsets of 1,000 images and seed 2707. The JSON stores raw KID and the tables display KID × 1,000.
+For 16 tiles, use `--tiles 16 --k 3` with the matching adapter. For 2048², set `--resolution 2048` for both methods and omit `--backend flex`. Use new output directories. KID uses 100 subsets of 1,000 images in manifest order with seed 2707. The JSON stores raw KID and the tables display KID × 1,000.
+
+For the [gallery](https://wenboluu.github.io/hilberta/#gallery) transfer comparison, use `--resolution 2048 --transfer-1024` with the corresponding 1024² adapter and the default paired backend.
+
+## Four-tile ablation
+
+Reuse the 1024² teacher cache and Full FLUX images above. Each run trains a separate adapter from base FLUX. The [four masks](../hilberta/ablations.py) share the same order and sliding phases.
+
+| `--ablation` | Cross-tile connections |
+|---|---|
+| `t4_base` | None |
+| `t4_dir1` | Each boundary block selects one neighbor |
+| `t4_rewire` | Reciprocal links shifted to non-neighbors with the same per-tile degrees |
+| `t4_rec1` | Each selected neighbor also attends back (default K1) |
+
+Set `variant` to each control in turn. The standard 1024² K1 run above already supplies `t4_rec1`. Generation with `--ablation` selects Flex64 and checks the adapter's mask hash.
+
+```bash
+variant=t4_rewire
+torchrun --standalone --nproc_per_node=8 -m hilberta.train \
+  --cache cache/1024 --config configs/flux_1024_t4k1.json --ablation "$variant" \
+  --microbatch 8 --accum 1 --output "outputs/train-$variant"
+python -m hilberta.generate --prompts outputs/coco/eval.jsonl --ablation "$variant" \
+  --adapter "outputs/train-$variant/adapter_step001792.pt" --output "outputs/$variant"
+python -m hilberta.evaluate --images "outputs/$variant" --teacher outputs/full-1024 \
+  --real outputs/coco/real --prompts outputs/coco/eval.jsonl --output "outputs/$variant.json"
+```
+
+Run `python -m hilberta.compare outputs/t4_rewire.json outputs/metrics.json` for the equal-budget comparison. Positive gains favor the second run. The 95% intervals use 10,000 paired bootstrap samples over prompt IDs with seed 2707.
 
 ## Resident kernel benchmark
 

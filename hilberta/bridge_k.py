@@ -27,12 +27,7 @@ def bridge_k_plan(tiles=4, k=1, shared=False, *, grid_size=64):
             counts[a, c] += 1
             counts[c, a] += 1
         chosen = torch.full((nb, k), -1, dtype=torch.long)
-        # Build block adjacency directly: never allocate an N-by-N token mask.
-        total_blocks = plan.total_tokens // b
-        adj = torch.zeros(total_blocks, total_blocks, dtype=torch.bool)
-        adj[:g, :] = True
-        for row, count in enumerate(p.kv_counts.tolist()):
-            adj[g + row, p.kv_indices[row, :count].long()] = True
+        adj = plan.block_adjacency(phase)
         for q in range(nb):
             options = sorted(
                 [(key, score) for (query, key), score in counts.items() if query == q],
