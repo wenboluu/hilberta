@@ -461,22 +461,25 @@
           <button class="sample-zoom" type="button" data-sample="clear"><span class="sample-frame"></span><span>CLEAR</span></button>
           <button class="sample-zoom" type="button" data-sample="sparge"><span class="sample-frame"></span><span>SpargeAttn</span></button>
         </div>
-        <div class="gallery-controls" data-at="1024" role="group" aria-labelledby="controls-title" hidden>
+        <div class="gallery-controls">
           <div class="controls-copy">
             <h3 id="controls-title">Which bridges help?</h3>
-            <p>The four-tile model above uses reciprocal K1. Here we keep the same tiles and change only the bridge rule.</p>
+            <p>The four-tile model above uses reciprocal&nbsp;K1. At 1024², we keep the same tiles and change only the bridge rule.</p>
+            <button type="button" class="compare-bridges" data-at="2048">Compare bridges at 1024² →</button>
           </div>
-          <button class="sample-zoom" type="button" data-sample="base"><span class="sample-frame"></span><span>No bridge</span></button>
-          <button class="sample-zoom" type="button" data-sample="rewire"><span class="sample-frame"></span><span>Rewired</span></button>
-          <button class="sample-zoom" type="button" data-sample="dir1"><span class="sample-frame"></span><span>Directed K1</span></button>
-        </div>
-        <div class="gallery-controls" data-at="2048" role="group" aria-labelledby="transfer-title">
-          <div class="controls-copy">
-            <h3 id="transfer-title">From 1024² to 2048²</h3>
-            <p>Both rows generate at 2048². The lower pair uses the original 1024² adapters without further training.</p>
+          <div class="control-images" data-at="1024" role="group" aria-labelledby="controls-title" hidden>
+            <button class="sample-zoom" type="button" data-sample="base"><span class="sample-frame"></span><span>No bridge</span></button>
+            <button class="sample-zoom" type="button" data-sample="rewire"><span class="sample-frame"></span><span>Rewired</span></button>
+            <button class="sample-zoom" type="button" data-sample="dir1"><span class="sample-frame"></span><span>Directed K1</span></button>
           </div>
-          <button class="sample-zoom" type="button" data-sample="transfer4"><span class="sample-frame"></span><span>4 tiles / K1</span></button>
-          <button class="sample-zoom" type="button" data-sample="transfer16"><span class="sample-frame"></span><span>16 tiles / K3</span></button>
+          <div class="control-images" data-at="2048" role="group" aria-labelledby="transfer-title">
+            <div class="transfer-copy">
+              <h3 id="transfer-title">1024² → 2048²</h3>
+              <p>We reuse the 1024² adapters without further training.</p>
+            </div>
+            <button class="sample-zoom" type="button" data-sample="transfer4"><span class="sample-frame"></span><span>4 tiles / K1</span></button>
+            <button class="sample-zoom" type="button" data-sample="transfer16"><span class="sample-frame"></span><span>16 tiles / K3</span></button>
+          </div>
         </div>
       </div>
       <div class="gallery-footer">

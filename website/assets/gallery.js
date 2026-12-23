@@ -152,11 +152,18 @@
     root.querySelectorAll('.gallery-nav button').forEach((button, i) => button.addEventListener('click', () => {
       select((current + (i ? 1 : -1) + items.length) % items.length);
     }));
-    sizes.forEach(button => button.addEventListener('click', () => {
+    function changeSize(button) {
       if (size === button.dataset.gallerySize) return;
       size = button.dataset.gallerySize;
       render();
-    }));
+    }
+    sizes.forEach(button => button.addEventListener('click', () => changeSize(button)));
+    root.querySelector('.compare-bridges').addEventListener('click', () => {
+      const button = sizes.find(b => b.dataset.gallerySize === '1024');
+      changeSize(button);
+      grid.querySelector('[data-sample="base"]').focus({preventScroll: true});
+      grid.scrollIntoView({block: 'nearest'});
+    });
     magnify(false);
     render();
   }
