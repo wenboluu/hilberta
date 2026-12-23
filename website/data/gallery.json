@@ -24,6 +24,23 @@
           "transfer4": "assets/gallery/2048-01-transfer4.webp",
           "transfer16": "assets/gallery/2048-01-transfer16.webp"
         }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.181,
+          "rec3": 0.267,
+          "clear": 0.333,
+          "sparge": 0.395,
+          "base": 0.221,
+          "dir1": 0.213,
+          "rewire": 0.218
+        },
+        "2048": {
+          "clear": 0.629,
+          "rec3": 0.419,
+          "rec1": 0.333,
+          "sparge": 0.644
+        }
       }
     },
     {
@@ -49,6 +66,23 @@
           "sparge": "assets/gallery/2048-02-sparge.webp",
           "transfer4": "assets/gallery/2048-02-transfer4.webp",
           "transfer16": "assets/gallery/2048-02-transfer16.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.348,
+          "rec3": 0.287,
+          "clear": 0.446,
+          "sparge": 0.613,
+          "base": 0.3,
+          "dir1": 0.291,
+          "rewire": 0.329
+        },
+        "2048": {
+          "clear": 0.523,
+          "rec3": 0.408,
+          "rec1": 0.33,
+          "sparge": 0.821
         }
       }
     },
@@ -76,6 +110,23 @@
           "transfer4": "assets/gallery/2048-03-transfer4.webp",
           "transfer16": "assets/gallery/2048-03-transfer16.webp"
         }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.452,
+          "rec3": 0.524,
+          "clear": 0.516,
+          "sparge": 0.643,
+          "base": 0.519,
+          "dir1": 0.481,
+          "rewire": 0.457
+        },
+        "2048": {
+          "clear": 0.616,
+          "rec3": 0.4,
+          "rec1": 0.486,
+          "sparge": 0.317
+        }
       }
     },
     {
@@ -101,6 +152,23 @@
           "sparge": "assets/gallery/2048-04-sparge.webp",
           "transfer4": "assets/gallery/2048-04-transfer4.webp",
           "transfer16": "assets/gallery/2048-04-transfer16.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.509,
+          "rec3": 0.503,
+          "clear": 0.441,
+          "sparge": 0.427,
+          "base": 0.544,
+          "dir1": 0.524,
+          "rewire": 0.529
+        },
+        "2048": {
+          "clear": 0.628,
+          "rec3": 0.486,
+          "rec1": 0.306,
+          "sparge": 0.482
         }
       }
     },
@@ -128,6 +196,23 @@
           "transfer4": "assets/gallery/2048-05-transfer4.webp",
           "transfer16": "assets/gallery/2048-05-transfer16.webp"
         }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.341,
+          "rec3": 0.311,
+          "clear": 0.481,
+          "sparge": 0.374,
+          "base": 0.324,
+          "dir1": 0.338,
+          "rewire": 0.351
+        },
+        "2048": {
+          "clear": 0.644,
+          "rec3": 0.389,
+          "rec1": 0.321,
+          "sparge": 0.462
+        }
       }
     },
     {
@@ -153,6 +238,23 @@
           "sparge": "assets/gallery/2048-06-sparge.webp",
           "transfer4": "assets/gallery/2048-06-transfer4.webp",
           "transfer16": "assets/gallery/2048-06-transfer16.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.115,
+          "rec3": 0.086,
+          "clear": 0.125,
+          "sparge": 0.296,
+          "base": 0.096,
+          "dir1": 0.103,
+          "rewire": 0.138
+        },
+        "2048": {
+          "clear": 0.099,
+          "rec3": 0.014,
+          "rec1": 0.007,
+          "sparge": 0.143
         }
       }
     },
@@ -180,6 +282,23 @@
           "transfer4": "assets/gallery/2048-07-transfer4.webp",
           "transfer16": "assets/gallery/2048-07-transfer16.webp"
         }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.121,
+          "rec3": 0.176,
+          "clear": 0.383,
+          "sparge": 0.279,
+          "base": 0.173,
+          "dir1": 0.114,
+          "rewire": 0.149
+        },
+        "2048": {
+          "clear": 0.439,
+          "rec3": 0.199,
+          "rec1": 0.217,
+          "sparge": 0.443
+        }
       }
     },
     {
@@ -205,6 +324,23 @@
           "sparge": "assets/gallery/2048-08-sparge.webp",
           "transfer4": "assets/gallery/2048-08-transfer4.webp",
           "transfer16": "assets/gallery/2048-08-transfer16.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.12,
+          "rec3": 0.155,
+          "clear": 0.307,
+          "sparge": 0.432,
+          "base": 0.186,
+          "dir1": 0.12,
+          "rewire": 0.166
+        },
+        "2048": {
+          "clear": 0.45,
+          "rec3": 0.289,
+          "rec1": 0.209,
+          "sparge": 0.369
         }
       }
     },
@@ -232,6 +368,23 @@
           "transfer4": "assets/gallery/2048-09-transfer4.webp",
           "transfer16": "assets/gallery/2048-09-transfer16.webp"
         }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.408,
+          "rec3": 0.404,
+          "clear": 0.504,
+          "sparge": 0.564,
+          "base": 0.398,
+          "dir1": 0.424,
+          "rewire": 0.406
+        },
+        "2048": {
+          "clear": 0.656,
+          "rec3": 0.392,
+          "rec1": 0.32,
+          "sparge": 0.551
+        }
       }
     },
     {
@@ -258,7 +411,25 @@
           "transfer4": "assets/gallery/2048-10-transfer4.webp",
           "transfer16": "assets/gallery/2048-10-transfer16.webp"
         }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.4,
+          "rec3": 0.455,
+          "clear": 0.575,
+          "sparge": 0.626,
+          "base": 0.373,
+          "dir1": 0.394,
+          "rewire": 0.409
+        },
+        "2048": {
+          "clear": 0.674,
+          "rec3": 0.447,
+          "rec1": 0.504,
+          "sparge": 0.465
+        }
       }
     }
-  ]
+  ],
+  "openingId": "coco_evaluation_683761"
 }

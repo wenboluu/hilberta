@@ -318,12 +318,19 @@ function diagram({centers, phases}) {
 const names = ['Full FLUX', '4 tiles / K1', '16 tiles / K3', 'CLEAR', 'SpargeAttn'];
 const ratio = (full, value) => (full / value).toFixed(2) + '×';
 
-// All three measures share the same denoising speedup axis. A method keeps
-// its marker in the table, even when we turn the table sideways for phones.
+// The gallery, scatter plot and tables share one key for the five methods.
 function marker(i) {
-  const path = ['', 'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0', 'M-5.5-5.5h11v11h-11Z',
+  const path = ['M-7-1.6H-1.6V-7H1.6V-1.6H7V1.6H1.6V7H-1.6V1.6H-7Z',
+    'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0', 'M-5.5-5.5h11v11h-11Z',
     'M0-7L7 5H-7Z', 'M0-7L7 0L0 7L-7 0Z'];
-  return svg('path', {d: path[i], class: 'mark mark-' + i});
+  return svg('path', {d: path[i], class: 'mark'});
+}
+
+function methodIcon(i, leader = false) {
+  const icon = svg('svg', {viewBox: '-8 -8 16 16', 'aria-hidden': 'true'});
+  if (leader) icon.append(svg('circle', {r: 9, class: 'frontier-ring'}));
+  icon.append(marker(i));
+  return icon;
 }
 
 // Compare the reported measurements before rounding. Row zero is Full FLUX,
@@ -464,11 +471,7 @@ function results(data) {
         sub.textContent = ['FLUX', 'K1', 'K3', '', 'Attn'][i];
         th.append(sub);
       }
-      if (!i) return;
-      const icon = svg('svg', {viewBox: '-8 -8 16 16', 'aria-hidden': 'true'});
-      if (frontier.has(i)) icon.append(svg('circle', {r: 9, class: 'frontier-ring'}));
-      icon.append(marker(i));
-      th.prepend(icon);
+      th.prepend(methodIcon(i, frontier.has(i)));
     }
     function metric(tr, j) {
       const th = header(tr, metrics[j][0]);
@@ -576,7 +579,7 @@ function scaling(data) {
       '</th><th scope="col">1024²</th><th scope="col">2048²</th><th scope="col">4096²</th>';
     rows.forEach((row, i) => {
       const tr = group.insertRow();
-      tr.innerHTML = '<th scope="row">' + names[i] + '</th>';
+      tr.innerHTML = '<th scope="row" data-method="' + i + '">' + names[i] + '</th>';
       row.forEach(ms => tr.insertCell().textContent = ms === null ? 'OOM' : ms.toFixed(3));
     });
   }

@@ -54,6 +54,15 @@
 /* One zoom origin, shared across the main methods and the controls. */
 #gallery { margin-block: var(--space) calc(.77 * var(--space)) }
 #gallery h2 { font-size: clamp(29px, 3.4vw, 38px) }
+.prompt-strip {
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(5px, .9vw, 10px);
+  width: min(100%, 632px); margin: 26px auto 0;
+}
+.prompt-strip button { aspect-ratio: 1; min-width: 0; background: var(--paper); position: relative }
+.prompt-strip img { display: block; width: 100%; height: 100%; position: absolute; inset: 0 }
+.prompt-strip button[aria-pressed="true"] { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--accent) }
+.prompt-strip button:focus-visible { outline-offset: 6px }
+.prompt-strip button:hover:not([aria-pressed="true"]) { box-shadow: 0 0 0 2px white, 0 0 0 3px var(--muted) }
 .gallery-nav, .gallery-footer { display: flex; align-items: center; justify-content: center }
 .gallery-nav {
   gap: 14px; margin-block: 18px; min-height: 3em; font-size: clamp(16px, 1.7vw, 18px);
@@ -80,18 +89,30 @@
   gap: 9px; min-width: 0; font-size: clamp(13px, 1.3vw, 15px); line-height: 1.35;
   letter-spacing: -.018em; font-weight: 570; cursor: zoom-in;
 }
-.sample-zoom > span > span { white-space: nowrap }
-[data-sample="rec1"] { color: var(--accent) }
-[data-sample="rec3"] { color: #b73719 }
+.sample-label > span { white-space: nowrap }
+.sample-label svg { display: inline-block; width: .95em; height: .95em; vertical-align: -.09em; margin-right: .32em }
+.sample-score { color: var(--muted); font-size: .91em; margin-top: -5px; font-weight: 460; font-variant-numeric: tabular-nums }
+.gallery-controls .sample-label { color: var(--variant) }
+.gallery-controls .sample-label::before {
+  content: ""; display: inline-block; vertical-align: .02em; margin-right: .42em;
+  width: .5em; height: .5em; border-radius: 50%; border: 1.6px solid currentColor;
+}
+.gallery-controls [data-sample="transfer16"] .sample-label::before { border-radius: 0 }
 .sample-frame { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--paper) }
 .sample-frame img { width: 100%; height: 100%; transform-origin: var(--focus); pointer-events: none }
 .magnified .sample-zoom { cursor: zoom-out }
 .magnified .sample-frame { touch-action: none }
 .magnified .sample-frame img { transform: scale(3) }
 .gallery-footer {
-  margin-top: 18px; color: var(--muted); font-size: 14px; gap: 22px;
+  margin-top: 18px; color: var(--muted); font-size: 14px; gap: 0 22px; flex-wrap: wrap;
   font-variant-numeric: tabular-nums;
 }
+.sample-index { color: inherit; font-weight: 470 }
+.sample-info { color: var(--accent); min-height: 38px; font-weight: 540 }
+.sample-info::before { content: "▸ "; font-size: .9em }
+.sample-info[aria-expanded="true"]::before { content: "▾ " }
+#sample-selection { color: var(--muted); font-size: 14px; margin-top: 12px }
+#sample-selection p { margin-block: 10px 0; font-size: inherit; line-height: 1.6 }
 .zoom-toggle { display: flex; align-items: center; color: var(--accent); font-weight: 560; min-height: 38px }
 .zoom-toggle[aria-pressed=true] path { d: path("M15 15l6 6M7 10h6") }
 #gallery [role=status] { text-align: center }
@@ -104,6 +125,7 @@
   #gallery { max-width: 666px }
   .gallery-main, .gallery-controls { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 15px }
   .sample-zoom { grid-column: span 2; gap: 6px }
+  .sample-score { margin-top: -3px }
   .gallery-main [data-sample="clear"], [data-at="2048"] [data-sample="transfer4"] { grid-column: 2 / span 2 }
   .controls-copy, [data-at="2048"] .controls-copy {
     grid-column: 1 / -1; text-align: center; margin: 0 auto; max-width: 500px; padding: 0;
@@ -117,7 +139,13 @@
   .gallery-nav { margin-block: 12px; gap: 4px; min-height: 4.2em; font-size: 15px }
   .gallery-main, .gallery-controls { row-gap: 13px }
   .sample-zoom { font-size: clamp(11px, 3.25vw, 14px) }
-  .sample-zoom > span > span { display: block }
-  .gallery-footer { font-size: 13px; gap: 14px }
+  .sample-label > span { display: block }
+  .sample-score { font-size: max(11px, .91em) }
+  .prompt-strip { margin-top: 18px }
+  .gallery-footer { font-size: 13px; gap: 0 14px }
+  .sample-info { flex-basis: 100% }
   .magnified .sample-frame img { transform: scale(4) }
+}
+@media (max-width: 390px) {
+  .prompt-strip { max-width: 246px; grid-template-columns: repeat(5, 1fr); gap: 9px }
 }

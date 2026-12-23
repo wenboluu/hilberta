@@ -9,6 +9,10 @@
   --muted: #566476;
   --blue: #155f9f;
   --accent: #0f5796;
+  --sixteen: #b73719;
+  --clear: #126b60;
+  --sparge: #725292;
+  --variant: #736050;
   --light: #eff5fa;
   --line: #d9e2eb;
   --bridge: #d94f2b;
@@ -186,7 +190,7 @@ details p, details table { margin-top: 14px }
 .axis, .resolution { fill: var(--muted) }
 .axis { text-anchor: end; font-size: 13px }
 .four { color: var(--blue) }
-.sixteen { color: #b73719 }
+.sixteen { color: var(--sixteen) }
 .charts polyline { stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round }
 .charts circle { fill: currentColor; stroke: white; stroke-width: 1.5 }
 .charts .value { fill: currentColor; font-weight: 650; paint-order: stroke; stroke: white; stroke-width: 4 }
@@ -271,7 +275,14 @@ footer a { color: var(--muted) }
   .legend span::before { width: 12px }
 }
 
-/* Denoising speed and quality share a method key with the table. */
+/* Method colors apply to labels and symbols, never to image pixels. */
+[data-method="0"] { --method: var(--ink) }
+[data-method="1"] { --method: var(--accent) }
+[data-method="2"] { --method: var(--sixteen) }
+[data-method="3"] { --method: var(--clear) }
+[data-method="4"] { --method: var(--sparge) }
+th[data-method], .sample-zoom[data-method] { color: var(--method) }
+.mark { fill: var(--method) }
 #tradeoffs { max-width: 710px; margin: 26px auto 30px }
 .plot-tools, .measures, .ideal { display: flex; align-items: center }
 .plot-tools { justify-content: space-between; margin: 0 20px 4px 54px }
@@ -291,19 +302,14 @@ footer a { color: var(--muted) }
 .plot line { stroke: var(--line); stroke-dasharray: 3 4 }
 .plot .frontier-link { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .62 }
 .plot g text {
-  fill: var(--ink); font-size: 14px; font-weight: 540;
+  fill: var(--method); font-size: 14px; font-weight: 550;
   paint-order: stroke; stroke: var(--paper); stroke-width: 5; stroke-linejoin: round;
 }
-.plot [data-method="1"] text { fill: var(--accent); font-weight: 650 }
-.plot [data-method="2"] text { fill: #b73719; font-weight: 650 }
+.plot :is([data-method="1"], [data-method="2"]) text { font-weight: 650 }
 .plot g { cursor: pointer; outline: none }
 .plot g:focus-visible .hit { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2 }
 .point-detail { color: var(--accent); font-weight: 580; font-variant-numeric: tabular-nums }
 .point-detail:not([hidden]) + span { display: none }
-.mark-1 { fill: var(--blue) }
-.mark-2 { fill: var(--bridge) }
-.mark-3 { fill: #465368 }
-.mark-4 { fill: #8094ad }
 .plot .mark { stroke: white; stroke-width: 1.45 }
 #quality { font-size: 14px; letter-spacing: -.02em }
 #quality th, #quality td { padding: 12px 8px }

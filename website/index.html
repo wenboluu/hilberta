@@ -443,10 +443,11 @@
       <div class="section-head">
         <h2>Same prompt, same seed</h2>
         <div class="switch" role="group" aria-label="Sample resolution">
-          <button data-gallery-size="1024" aria-pressed="true">1024²</button>
-          <button data-gallery-size="2048" aria-pressed="false">2048²</button>
+          <button data-gallery-size="1024" aria-pressed="false">1024²</button>
+          <button data-gallery-size="2048" aria-pressed="true">2048²</button>
         </div>
       </div>
+      <div class="prompt-strip" role="group" aria-label="Choose a prompt by its Full FLUX image"></div>
       <div class="gallery-nav">
         <button type="button" aria-label="Previous prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
         <p id="gallery-caption" aria-live="polite"></p>
@@ -460,7 +461,7 @@
           <button class="sample-zoom" type="button" data-sample="clear"><span class="sample-frame"></span><span>CLEAR</span></button>
           <button class="sample-zoom" type="button" data-sample="sparge"><span class="sample-frame"></span><span>SpargeAttn</span></button>
         </div>
-        <div class="gallery-controls" data-at="1024" role="group" aria-labelledby="controls-title">
+        <div class="gallery-controls" data-at="1024" role="group" aria-labelledby="controls-title" hidden>
           <div class="controls-copy">
             <h3 id="controls-title">Which bridges help?</h3>
             <p>The four-tile model above uses reciprocal K1. Here we keep the same tiles and change only the bridge rule.</p>
@@ -469,7 +470,7 @@
           <button class="sample-zoom" type="button" data-sample="rewire"><span class="sample-frame"></span><span>Rewired</span></button>
           <button class="sample-zoom" type="button" data-sample="dir1"><span class="sample-frame"></span><span>Directed K1</span></button>
         </div>
-        <div class="gallery-controls" data-at="2048" role="group" aria-labelledby="transfer-title" hidden>
+        <div class="gallery-controls" data-at="2048" role="group" aria-labelledby="transfer-title">
           <div class="controls-copy">
             <h3 id="transfer-title">From 1024² to 2048²</h3>
             <p>Both rows generate at 2048². The lower pair uses the original 1024² adapters without further training.</p>
@@ -479,11 +480,16 @@
         </div>
       </div>
       <div class="gallery-footer">
-        <span class="sample-index"></span>
+        <a class="sample-index" title="Link to this prompt and resolution"></a>
         <button type="button" class="zoom-toggle" aria-pressed="false">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
           <span>Zoom together</span>
         </button>
+        <button class="sample-info" type="button" aria-expanded="false" aria-controls="sample-selection">Sample selection</button>
+      </div>
+      <div id="sample-selection" class="prose" hidden>
+        <p>We chose ten prompts before evaluation and show all ten here. After evaluation we picked the skier to illustrate a large LPIPS advantage for HilbertA at both resolutions.</p>
+        <p>Lower LPIPS means a closer match to Full FLUX. At each resolution we subtracted the higher HilbertA score from the lower of the two baseline scores. The skier had the largest minimum gap across resolutions. Scores use the entire image before display compression.</p>
       </div>
       <p class="sr" id="zoom-help">Click or tap any image to zoom all methods together. Move the pointer, drag or use the arrow keys to pan. Escape resets the zoom.</p>
       <p role="status" class="note" hidden></p>
@@ -552,7 +558,7 @@
           <p>We trained rank-32 LoRA adapters to match Full FLUX. Four tiles use K1 and sixteen use K3. Each block selects up to K neighbors before we add reverse links. We reorder tokens once before sampling and restore the original layout after 28 steps. A Triton kernel uses one softmax over the tile, text and bridge keys.</p>
           <p>All methods use the same 2,048 COCO validation prompts and initial latents, seed 2707 and guidance 7.5. We time 28 denoising steps with cached text on one H100 80 GB at batch 1, excluding VAE decoding and file writing.</p>
           <p>LPIPS (AlexNet, 512²), PSNR (dB) and SSIM compare against matched Full FLUX images. FID and KID use real COCO images. KID shows mean ± SD over 100 subsets of 1,000. CLIP measures image–text alignment with ViT-L/14.</p>
-          <p>We chose the ten gallery prompts before evaluation and compressed the images for display. We computed metrics on the original outputs.</p>
+          <p>Both HilbertA variants had lower LPIPS than both sparse baselines on 1,471 of 2,048 prompts at 1024² and 1,603 at 2048². The <a href="#gallery">gallery</a> shows all ten prompts selected before evaluation.</p>
           <p>We selected the fastest tested configuration per baseline at 1024² and used it at both resolutions. CLEAR uses its 1024² local16 checkpoint. SpargeAttn uses top-k 0.25 with INT8 Q/K and FP8 V.</p>
           <p><a href="reports/REPORT_STAGE2.html"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>1024² report</a> · <a href="reports/REPORT_STAGE3.html"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>2048² report</a></p>
         </details>
