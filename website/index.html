@@ -61,8 +61,8 @@
     </a>
     <a href="#overview" class="wide">Method</a>
     <a href="#gallery" class="wide">Samples</a>
-    <a href="#results">Results</a>
     <a href="#scaling" class="wide">Scaling</a>
+    <a href="#results">Results</a>
     <a href="https://github.com/wenboluu/hilberta"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
     <a class="paper" href="https://proceedings.mlr.press/v306/zheng26m.html"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
   </nav>
@@ -439,7 +439,7 @@
       </div>
     </section>
 
-    <section class="wrap narrow" id="gallery">
+    <section class="wrap" id="gallery">
       <div class="section-head">
         <h2>Same prompt, same seed</h2>
         <div class="switch" role="group" aria-label="Sample resolution">
@@ -448,14 +448,35 @@
         </div>
       </div>
       <div class="gallery-nav">
-        <button type="button" aria-label="Previous prompt">←</button>
-        <p aria-live="polite"></p>
-        <button type="button" aria-label="Next prompt">→</button>
+        <button type="button" aria-label="Previous prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <p id="gallery-caption" aria-live="polite"></p>
+        <button type="button" aria-label="Next prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </div>
       <div class="gallery-grid">
-        <div><h3>Full FLUX</h3><button type="button" class="sample-zoom" aria-label="Zoom the reference"></button></div>
-        <div><select aria-label="First comparison method"></select><button type="button" class="sample-zoom" aria-label="Zoom the first comparison"></button></div>
-        <div><select aria-label="Second comparison method"></select><button type="button" class="sample-zoom" aria-label="Zoom the second comparison"></button></div>
+        <div class="gallery-main" role="group" aria-label="Methods">
+          <button class="sample-zoom" type="button" data-sample="full"><span class="sample-frame"></span><span>Full FLUX</span></button>
+          <button class="sample-zoom" type="button" data-sample="rec1"><span class="sample-frame"></span><span>HilbertA <span>4 tiles / K1</span></span></button>
+          <button class="sample-zoom" type="button" data-sample="rec3"><span class="sample-frame"></span><span>HilbertA <span>16 tiles / K3</span></span></button>
+          <button class="sample-zoom" type="button" data-sample="clear"><span class="sample-frame"></span><span>CLEAR</span></button>
+          <button class="sample-zoom" type="button" data-sample="sparge"><span class="sample-frame"></span><span>SpargeAttn</span></button>
+        </div>
+        <div class="gallery-controls" data-at="1024" role="group" aria-labelledby="controls-title">
+          <div class="controls-copy">
+            <h3 id="controls-title">Which bridges help?</h3>
+            <p>The four-tile model above uses reciprocal K1. Here we keep the same tiles and change only the bridge rule.</p>
+          </div>
+          <button class="sample-zoom" type="button" data-sample="base"><span class="sample-frame"></span><span>No bridge</span></button>
+          <button class="sample-zoom" type="button" data-sample="rewire"><span class="sample-frame"></span><span>Rewired</span></button>
+          <button class="sample-zoom" type="button" data-sample="dir1"><span class="sample-frame"></span><span>Directed K1</span></button>
+        </div>
+        <div class="gallery-controls" data-at="2048" role="group" aria-labelledby="transfer-title" hidden>
+          <div class="controls-copy">
+            <h3 id="transfer-title">From 1024² to 2048²</h3>
+            <p>Both rows generate at 2048². The lower pair uses the original 1024² adapters without further training.</p>
+          </div>
+          <button class="sample-zoom" type="button" data-sample="transfer4"><span class="sample-frame"></span><span>4 tiles / K1</span></button>
+          <button class="sample-zoom" type="button" data-sample="transfer16"><span class="sample-frame"></span><span>16 tiles / K3</span></button>
+        </div>
       </div>
       <div class="gallery-footer">
         <span class="sample-index"></span>
@@ -464,17 +485,31 @@
           <span>Zoom together</span>
         </button>
       </div>
-      <p class="gallery-info">Ten COCO prompts selected before evaluation. Images use WebP compression for display.</p>
-      <p class="gallery-info transfer-info" hidden>At 2048², the 1K adapters reuse the 1024² weights without further training.</p>
-      <p class="sr" id="zoom-help">Activate an image to zoom all three. Move the pointer or use arrow keys to pan. Escape resets the zoom.</p>
+      <p class="sr" id="zoom-help">Click or tap any image to zoom all methods together. Move the pointer, drag or use the arrow keys to pan. Escape resets the zoom.</p>
       <p role="status" class="note" hidden></p>
     </section>
 
-    <section class="prose story-only" id="deployment">
-      <h2>Does it run faster?</h2>
-      <p>We trained rank-32 LoRA adapters to match Full FLUX. With four tiles we use K1. With sixteen tiles we use K3, so a block can choose up to three neighbors before we add reverse links.</p>
-      <p>We reorder the image tokens once before sampling and restore their order at the end. A Triton kernel scores each query against its tile and bridges with one shared softmax.</p>
-      <p>At 2048² on one H100, four tiles cut 28 steps of denoising from <strong>31.90 s to 19.83 s</strong>. Sixteen tiles took <strong>17.65 s</strong>. LPIPS to Full FLUX was 0.3759 with four tiles and 0.4221 with sixteen.</p>
+    <section class="wrap" id="scaling">
+      <div id="deployment">
+        <h2>Does it run faster?</h2>
+        <p>At 2048², Full FLUX takes <strong>31.90&nbsp;s</strong> for 28 denoising steps. HilbertA takes <strong class="four">19.83&nbsp;s</strong> with four tiles and <strong class="sixteen">17.65&nbsp;s</strong> with sixteen.</p>
+        <p class="story-only">At 4096², sixteen tiles speed up the attention kernel by <strong>16.06×</strong>. Projections and feed‑forward layers still process every token, so the full denoiser gains <strong>4.04×</strong>.</p>
+      </div>
+      <div class="speed-plots">
+        <h3>Speedup by resolution</h3>
+        <div class="legend"><span>4 tiles / K1</span><span>16 tiles / K3</span><span>Full FLUX</span></div>
+        <div class="charts">
+          <figure><h4>Attention kernel</h4><svg id="kernel" viewBox="0 0 390 238" role="img"></svg></figure>
+          <figure><h4>Denoiser forward</h4><svg id="denoiser" viewBox="0 0 390 238" role="img"></svg></figure>
+        </div>
+        <p class="note">One H100 · batch 1 · speed only at 4096²</p>
+      </div>
+      <details>
+        <summary>Latency in milliseconds and benchmark scope</summary>
+        <p>Kernel latency uses resident BF16 Q/K/V and precomputed metadata, with phases weighted across 57 layers. It excludes packing. Forward latency covers one transformer pass. Both exclude compilation and warm-up.</p>
+        <div class="scroll"><table id="latencies"></table></div>
+        <p>CLEAR ran out of memory while building its 4096² mask.</p>
+      </details>
     </section>
 
     <noscript><p class="wrap">Explore the <a href="reports/REPORT_STAGE2.html">1024² results</a> and <a href="reports/REPORT_STAGE3.html">2048² results</a> without JavaScript.</p></noscript>
@@ -514,28 +549,14 @@
         <details>
           <summary>Evaluation protocol and reports</summary>
           <p>Rings and shading mark the <strong>Pareto frontier</strong>. Each marked method beats every faster sparse method we tested on the selected metric. Bold marks the best sparse value for each metric.</p>
+          <p>We trained rank-32 LoRA adapters to match Full FLUX. Four tiles use K1 and sixteen use K3. Each block selects up to K neighbors before we add reverse links. We reorder tokens once before sampling and restore the original layout after 28 steps. A Triton kernel uses one softmax over the tile, text and bridge keys.</p>
           <p>All methods use the same 2,048 COCO validation prompts and initial latents, seed 2707 and guidance 7.5. We time 28 denoising steps with cached text on one H100 80 GB at batch 1, excluding VAE decoding and file writing.</p>
           <p>LPIPS (AlexNet, 512²), PSNR (dB) and SSIM compare against matched Full FLUX images. FID and KID use real COCO images. KID shows mean ± SD over 100 subsets of 1,000. CLIP measures image–text alignment with ViT-L/14.</p>
+          <p>We chose the ten gallery prompts before evaluation and compressed the images for display. We computed metrics on the original outputs.</p>
           <p>We selected the fastest tested configuration per baseline at 1024² and used it at both resolutions. CLEAR uses its 1024² local16 checkpoint. SpargeAttn uses top-k 0.25 with INT8 Q/K and FP8 V.</p>
           <p><a href="reports/REPORT_STAGE2.html"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>1024² report</a> · <a href="reports/REPORT_STAGE3.html"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>2048² report</a></p>
         </details>
       </div>
-    </section>
-
-    <section class="wrap narrow" id="scaling">
-      <h2>Speedup by resolution</h2>
-      <div class="legend"><span>4 tiles / K1</span><span>16 tiles / K3</span><span>Full FLUX</span></div>
-      <div class="charts">
-        <figure><h3>Attention kernel</h3><svg id="kernel" viewBox="0 0 390 238" role="img"></svg></figure>
-        <figure><h3>Denoiser forward</h3><svg id="denoiser" viewBox="0 0 390 238" role="img"></svg></figure>
-      </div>
-      <p class="note">One H100 · batch 1 · relative to Full FLUX · speed only at 4096²</p>
-      <details>
-        <summary>Latency in milliseconds and benchmark scope</summary>
-        <p>Kernel latency uses resident BF16 Q/K/V and precomputed metadata, with phases weighted across 57 layers. It excludes packing. Forward latency covers one transformer pass. Both exclude compilation and warm-up.</p>
-        <div class="scroll"><table id="latencies"></table></div>
-        <p>CLEAR ran out of memory while building its 4096² mask.</p>
-      </details>
     </section>
 
     <section class="wrap narrow" id="reproduce">
