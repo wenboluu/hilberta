@@ -83,12 +83,15 @@
       score.className = 'sample-score';
       button.append(score);
     }
-    const strip = root.querySelector('.prompt-strip');
+    const strips = [...root.querySelectorAll('.prompt-strip')];
+    const studies = root.querySelector('.study-links');
+    const jumps = [...studies.querySelectorAll('a')];
     const thumbnails = items.map((sample, i) => {
+      const strip = strips.find(el => el.dataset.set === (sample.selection || 'original'));
       const button = document.createElement('button');
       button.type = 'button';
       button.title = sample.prompt.trim();
-      button.setAttribute('aria-label', 'Prompt ' + (i + 1) + ' of ' + items.length + '. ' + button.title);
+      button.setAttribute('aria-label', button.title);
       const img = new Image();
       img.alt = '';
       img.fetchPriority = 'low';
@@ -98,6 +101,8 @@
       strip.append(button);
       return button;
     });
+    // Keep existing sample links stable even when the highlights appear first.
+    const order = strips.flatMap(strip => [...strip.children].map(button => thumbnails.indexOf(button)));
     function select(index) {
       if (current === index) return;
       current = index;
@@ -109,10 +114,14 @@
       const sample = items[current];
       const files = sample.files[size];
       sizes.forEach(b => b.setAttribute('aria-pressed', b.dataset.gallerySize === size));
-      grid.querySelectorAll('[data-at]').forEach(group => { group.hidden = group.dataset.at !== size; });
+      const hasControls = !!(files.base || files.transfer4);
+      studies.hidden = hasControls;
+      grid.querySelectorAll('[data-at]').forEach(group => {
+        group.hidden = !hasControls || group.dataset.at !== size;
+      });
       $('#gallery .gallery-nav p').textContent = '“' + sample.prompt.trim() + '”';
       const link = $('#gallery .sample-index');
-      link.textContent = (current + 1) + ' / ' + items.length + ' · Seed ' + sample.seed;
+      link.textContent = (order.indexOf(current) + 1) + ' / ' + items.length + ' · Seed ' + sample.seed;
       link.href = '?sample=' + (current + 1) + '&size=' + size + '#gallery';
       status.hidden = true;
       grid.setAttribute('aria-busy', 'true');
@@ -137,7 +146,7 @@
       thumbnails.forEach((button, i) => {
         button.setAttribute('aria-pressed', i === current);
         const img = button.firstElementChild;
-        const src = items[i].files[size].full;
+        const src = items[i].thumbs[size];
         if (img.getAttribute('src') !== src) img.src = src;
       });
       const loaded = await Promise.allSettled(jobs);
@@ -150,7 +159,16 @@
     }
 
     root.querySelectorAll('.gallery-nav button').forEach((button, i) => button.addEventListener('click', () => {
-      select((current + (i ? 1 : -1) + items.length) % items.length);
+      select(order[(order.indexOf(current) + (i ? 1 : -1) + order.length) % order.length]);
+    }));
+    jumps.forEach(link => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const target = new URL(link.href).searchParams;
+      size = target.get('size');
+      select(Number(target.get('sample')) - 1);
+      thumbnails[current].focus({preventScroll: true});
+      root.scrollIntoView({block: 'start'});
     }));
     function changeSize(button) {
       if (size === button.dataset.gallerySize) return;

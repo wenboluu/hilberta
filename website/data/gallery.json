@@ -41,6 +41,10 @@
           "rec1": 0.333,
           "sparge": 0.644
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-01.jpg",
+        "2048": "assets/gallery/thumbs/2048-01.jpg"
       }
     },
     {
@@ -84,6 +88,10 @@
           "rec1": 0.33,
           "sparge": 0.821
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-02.jpg",
+        "2048": "assets/gallery/thumbs/2048-02.jpg"
       }
     },
     {
@@ -127,6 +135,10 @@
           "rec1": 0.486,
           "sparge": 0.317
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-03.jpg",
+        "2048": "assets/gallery/thumbs/2048-03.jpg"
       }
     },
     {
@@ -170,6 +182,10 @@
           "rec1": 0.306,
           "sparge": 0.482
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-04.jpg",
+        "2048": "assets/gallery/thumbs/2048-04.jpg"
       }
     },
     {
@@ -213,6 +229,10 @@
           "rec1": 0.321,
           "sparge": 0.462
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-05.jpg",
+        "2048": "assets/gallery/thumbs/2048-05.jpg"
       }
     },
     {
@@ -256,6 +276,10 @@
           "rec1": 0.007,
           "sparge": 0.143
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-06.jpg",
+        "2048": "assets/gallery/thumbs/2048-06.jpg"
       }
     },
     {
@@ -299,6 +323,10 @@
           "rec1": 0.217,
           "sparge": 0.443
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-07.jpg",
+        "2048": "assets/gallery/thumbs/2048-07.jpg"
       }
     },
     {
@@ -342,6 +370,10 @@
           "rec1": 0.209,
           "sparge": 0.369
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-08.jpg",
+        "2048": "assets/gallery/thumbs/2048-08.jpg"
       }
     },
     {
@@ -385,6 +417,10 @@
           "rec1": 0.32,
           "sparge": 0.551
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-09.jpg",
+        "2048": "assets/gallery/thumbs/2048-09.jpg"
       }
     },
     {
@@ -428,8 +464,252 @@
           "rec1": 0.504,
           "sparge": 0.465
         }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-10.jpg",
+        "2048": "assets/gallery/thumbs/2048-10.jpg"
+      }
+    },
+    {
+      "id": "coco_evaluation_192755",
+      "prompt": "A tennis player wearing all white reaches hi racket up to a ball.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-11-full.webp",
+          "rec1": "assets/gallery/1024-11-rec1.webp",
+          "rec3": "assets/gallery/1024-11-rec3.webp",
+          "clear": "assets/gallery/1024-11-clear.webp",
+          "sparge": "assets/gallery/1024-11-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-11-full.webp",
+          "rec1": "assets/gallery/2048-11-rec1.webp",
+          "rec3": "assets/gallery/2048-11-rec3.webp",
+          "clear": "assets/gallery/2048-11-clear.webp",
+          "sparge": "assets/gallery/2048-11-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.26,
+          "rec3": 0.322,
+          "clear": 0.759,
+          "sparge": 0.77
+        },
+        "2048": {
+          "rec1": 0.335,
+          "rec3": 0.315,
+          "clear": 0.837,
+          "sparge": 0.791
+        }
+      },
+      "selection": "highlight",
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-11.jpg",
+        "2048": "assets/gallery/thumbs/2048-11.jpg"
+      }
+    },
+    {
+      "id": "coco_evaluation_142661",
+      "prompt": "There is a young man standing on a skate board.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-12-full.webp",
+          "rec1": "assets/gallery/1024-12-rec1.webp",
+          "rec3": "assets/gallery/1024-12-rec3.webp",
+          "clear": "assets/gallery/1024-12-clear.webp",
+          "sparge": "assets/gallery/1024-12-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-12-full.webp",
+          "rec1": "assets/gallery/2048-12-rec1.webp",
+          "rec3": "assets/gallery/2048-12-rec3.webp",
+          "clear": "assets/gallery/2048-12-clear.webp",
+          "sparge": "assets/gallery/2048-12-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.053,
+          "rec3": 0.131,
+          "clear": 0.6,
+          "sparge": 0.713
+        },
+        "2048": {
+          "rec1": 0.201,
+          "rec3": 0.22,
+          "clear": 0.607,
+          "sparge": 0.642
+        }
+      },
+      "selection": "highlight",
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-12.jpg",
+        "2048": "assets/gallery/thumbs/2048-12.jpg"
+      }
+    },
+    {
+      "id": "coco_evaluation_524956",
+      "prompt": "A man who is jumping up to catch a Frisbee.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-13-full.webp",
+          "rec1": "assets/gallery/1024-13-rec1.webp",
+          "rec3": "assets/gallery/1024-13-rec3.webp",
+          "clear": "assets/gallery/1024-13-clear.webp",
+          "sparge": "assets/gallery/1024-13-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-13-full.webp",
+          "rec1": "assets/gallery/2048-13-rec1.webp",
+          "rec3": "assets/gallery/2048-13-rec3.webp",
+          "clear": "assets/gallery/2048-13-clear.webp",
+          "sparge": "assets/gallery/2048-13-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.162,
+          "rec3": 0.135,
+          "clear": 0.411,
+          "sparge": 0.602
+        },
+        "2048": {
+          "rec1": 0.305,
+          "rec3": 0.339,
+          "clear": 0.62,
+          "sparge": 0.718
+        }
+      },
+      "selection": "highlight",
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-13.jpg",
+        "2048": "assets/gallery/thumbs/2048-13.jpg"
+      }
+    },
+    {
+      "id": "coco_evaluation_537112",
+      "prompt": "A bird that is standing on a rock in the water.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-14-full.webp",
+          "rec1": "assets/gallery/1024-14-rec1.webp",
+          "rec3": "assets/gallery/1024-14-rec3.webp",
+          "clear": "assets/gallery/1024-14-clear.webp",
+          "sparge": "assets/gallery/1024-14-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-14-full.webp",
+          "rec1": "assets/gallery/2048-14-rec1.webp",
+          "rec3": "assets/gallery/2048-14-rec3.webp",
+          "clear": "assets/gallery/2048-14-clear.webp",
+          "sparge": "assets/gallery/2048-14-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.156,
+          "rec3": 0.197,
+          "clear": 0.445,
+          "sparge": 0.463
+        },
+        "2048": {
+          "rec1": 0.196,
+          "rec3": 0.255,
+          "clear": 0.697,
+          "sparge": 0.662
+        }
+      },
+      "selection": "highlight",
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-14.jpg",
+        "2048": "assets/gallery/thumbs/2048-14.jpg"
+      }
+    },
+    {
+      "id": "coco_evaluation_780806",
+      "prompt": "A couple of elephants standing in the grass.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-15-full.webp",
+          "rec1": "assets/gallery/1024-15-rec1.webp",
+          "rec3": "assets/gallery/1024-15-rec3.webp",
+          "clear": "assets/gallery/1024-15-clear.webp",
+          "sparge": "assets/gallery/1024-15-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-15-full.webp",
+          "rec1": "assets/gallery/2048-15-rec1.webp",
+          "rec3": "assets/gallery/2048-15-rec3.webp",
+          "clear": "assets/gallery/2048-15-clear.webp",
+          "sparge": "assets/gallery/2048-15-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.319,
+          "rec3": 0.358,
+          "clear": 0.58,
+          "sparge": 0.702
+        },
+        "2048": {
+          "rec1": 0.187,
+          "rec3": 0.214,
+          "clear": 0.603,
+          "sparge": 0.555
+        }
+      },
+      "selection": "highlight",
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-15.jpg",
+        "2048": "assets/gallery/thumbs/2048-15.jpg"
+      }
+    },
+    {
+      "id": "coco_evaluation_399172",
+      "prompt": "A train traveling down train tracks near a train station.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-16-full.webp",
+          "rec1": "assets/gallery/1024-16-rec1.webp",
+          "rec3": "assets/gallery/1024-16-rec3.webp",
+          "clear": "assets/gallery/1024-16-clear.webp",
+          "sparge": "assets/gallery/1024-16-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-16-full.webp",
+          "rec1": "assets/gallery/2048-16-rec1.webp",
+          "rec3": "assets/gallery/2048-16-rec3.webp",
+          "clear": "assets/gallery/2048-16-clear.webp",
+          "sparge": "assets/gallery/2048-16-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.332,
+          "rec3": 0.366,
+          "clear": 0.654,
+          "sparge": 0.65
+        },
+        "2048": {
+          "rec1": 0.293,
+          "rec3": 0.31,
+          "clear": 0.635,
+          "sparge": 0.531
+        }
+      },
+      "selection": "highlight",
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-16.jpg",
+        "2048": "assets/gallery/thumbs/2048-16.jpg"
       }
     }
   ],
-  "openingId": "coco_evaluation_683761"
+  "openingId": "coco_evaluation_192755"
 }

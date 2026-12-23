@@ -54,10 +54,14 @@
 /* One zoom origin, shared across the main methods and the controls. */
 #gallery { margin-block: var(--space) calc(.77 * var(--space)) }
 #gallery h2 { font-size: clamp(29px, 3.4vw, 38px) }
-.prompt-strip {
-  display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(5px, .9vw, 10px);
-  width: min(100%, 632px); margin: 26px auto 0;
+.prompt-groups {
+  --space-between: clamp(6px, .8vw, 10px);
+  display: grid; grid-template-columns: 6fr 10fr; gap: clamp(22px, 3.4vw, 42px);
+  width: min(100%, 968px); margin: 24px auto 0;
 }
+.prompt-groups h3 { color: var(--muted); font-size: 14px; font-weight: 550; margin-bottom: 11px }
+.prompt-strip { display: grid; grid-template-columns: repeat(10, 1fr); gap: var(--space-between) }
+.prompt-strip[data-set="highlight"] { grid-template-columns: repeat(6, 1fr) }
 .prompt-strip button { aspect-ratio: 1; min-width: 0; background: var(--paper); position: relative }
 .prompt-strip img { display: block; width: 100%; height: 100%; position: absolute; inset: 0 }
 .prompt-strip button[aria-pressed="true"] { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--accent) }
@@ -95,6 +99,14 @@
   grid-column: span 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap); align-items: center;
 }
+.study-links { display: grid; grid-column: span 3; grid-template-columns: 1fr 1fr; gap: var(--gap) }
+.study-links a {
+  display: flex; justify-content: center; align-items: center; gap: 12px;
+  font-size: 15px; font-weight: 580; letter-spacing: -.02em;
+}
+.study-links a:hover { text-decoration: none }
+.study-links a:hover span { text-decoration: underline; text-underline-offset: 4px }
+.study-links small { display: block; color: var(--muted); font-size: 13px; font-weight: 440; margin-top: 3px }
 .controls-copy { grid-column: span 2; padding-right: 6% }
 .gallery-controls h3 { font-size: clamp(19px, 2vw, 23px); letter-spacing: -.035em }
 .gallery-controls p { font-size: 15px; color: #47586c; margin-top: 10px; text-wrap: balance }
@@ -140,8 +152,13 @@
     align-self: start; padding-top: clamp(0px, 9vw - 77px, 38px);
   }
 }
+@media (max-width: 980px) {
+  .study-links a { font-size: 14px; gap: 8px }
+  .study-links img { width: 44px; height: 44px }
+}
 @media (max-width: 845px) {
   #gallery { max-width: 666px }
+  .study-links { margin-top: 17px }
   .gallery-main, .control-images { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 15px }
   .gallery-main::before { grid-area: 2 / 1 / 3 / -1; height: 1px }
   .gallery-controls { display: block }
@@ -156,6 +173,11 @@
   }
   .gallery-controls p { font-size: 14px; margin-top: 6px }
 }
+@media (max-width: 700px) {
+  .prompt-groups { grid-template-columns: 1fr; text-align: center; gap: 17px; max-width: 460px }
+  .prompt-strip[data-set="highlight"] { width: 60%; margin-inline: auto }
+  .prompt-groups h3 { font-size: 13px; margin-bottom: 9px }
+}
 @media (max-width: 590px) {
   #gallery .section-head { justify-content: center; flex-direction: column; text-align: center }
   #gallery h2 { font-size: clamp(23px, 7.45vw, 29px) }
@@ -165,11 +187,15 @@
   .sample-zoom { font-size: clamp(11px, 3.25vw, 14px) }
   .sample-label > span { display: block }
   .sample-score { font-size: max(11px, .91em) }
-  .prompt-strip { margin-top: 18px }
+  .prompt-groups { margin-top: 18px }
+  .study-links a { flex-direction: column; gap: 5px; font-size: 13px; text-align: center }
+  .study-links small { font-size: 12px; margin-top: 0 }
   .gallery-footer { font-size: 13px; gap: 0 14px }
   .sample-info { flex-basis: 100% }
   .magnified .sample-frame img { transform: scale(4) }
 }
-@media (max-width: 390px) {
-  .prompt-strip { max-width: 246px; grid-template-columns: repeat(5, 1fr); gap: 9px }
+@media (max-width: 435px) {
+  .prompt-groups { max-width: 300px; --space-between: 9px }
+  .prompt-strip[data-set="highlight"] { width: 100% }
+  .prompt-strip[data-set="original"] { width: 83%; margin-inline: auto; grid-template-columns: repeat(5, 1fr) }
 }
