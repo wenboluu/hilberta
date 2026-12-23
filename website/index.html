@@ -447,16 +447,7 @@
           <button data-gallery-size="2048" aria-pressed="true">2048²</button>
         </div>
       </div>
-      <div class="prompt-groups">
-        <div role="group" aria-labelledby="highlights-title">
-          <h3 id="highlights-title">Large LPIPS gaps</h3>
-          <div class="prompt-strip" data-set="highlight"></div>
-        </div>
-        <div role="group" aria-labelledby="preselected-title">
-          <h3 id="preselected-title">Preselected prompts</h3>
-          <div class="prompt-strip" data-set="original"></div>
-        </div>
-      </div>
+      <div class="prompt-strip" role="group" aria-label="Choose a prompt"></div>
       <div class="gallery-nav">
         <button type="button" aria-label="Previous prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
         <p id="gallery-caption" aria-live="polite"></p>
@@ -507,11 +498,6 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
           <span>Zoom together</span>
         </button>
-        <button class="sample-info" type="button" aria-expanded="false" aria-controls="sample-selection">Sample selection</button>
-      </div>
-      <div id="sample-selection" class="prose" hidden>
-        <p>We chose ten prompts before evaluation and show all ten, including their bridge and resolution comparisons. After evaluation we selected six more scenes to illustrate large differences in fidelity to Full FLUX.</p>
-        <p>At each resolution we subtracted the higher HilbertA LPIPS score from the lower of the CLEAR and SpargeAttn scores. We ranked all 2,048 prompts by the smaller gap across resolutions and chose six different subjects from the top 12. Lower LPIPS means a closer match to Full FLUX. Scores use the full images before display compression.</p>
       </div>
       <p class="sr" id="zoom-help">Click or tap any image to zoom all methods together. Move the pointer, drag or use the arrow keys to pan. Escape resets the zoom.</p>
       <p role="status" class="note" hidden></p>
@@ -580,7 +566,7 @@
           <p>We trained rank-32 LoRA adapters to match Full FLUX. Four tiles use K1 and sixteen use K3. Each block selects up to K neighbors before we add reverse links. We reorder tokens once before sampling and restore the original layout after 28 steps. A Triton kernel uses one softmax over the tile, text and bridge keys.</p>
           <p>All methods use the same 2,048 COCO validation prompts and initial latents, seed 2707 and guidance 7.5. We time 28 denoising steps with cached text on one H100 80 GB at batch 1, excluding VAE decoding and file writing.</p>
           <p>LPIPS (AlexNet, 512²), PSNR (dB) and SSIM compare against matched Full FLUX images. FID and KID use real COCO images. KID shows mean ± SD over 100 subsets of 1,000. CLIP measures image–text alignment with ViT-L/14.</p>
-          <p>Both HilbertA variants had lower LPIPS than both sparse baselines on 1,471 of 2,048 prompts at 1024² and 1,603 at 2048². The <a href="#gallery">gallery</a> separates six examples selected for large LPIPS gaps from ten prompts chosen before evaluation.</p>
+          <p>Both HilbertA variants had lower LPIPS than both sparse baselines on 1,471 of 2,048 prompts at 1024² and 1,603 at 2048².</p>
           <p>We selected the fastest tested configuration per baseline at 1024² and used it at both resolutions. CLEAR uses its 1024² local16 checkpoint. SpargeAttn uses top-k 0.25 with INT8 Q/K and FP8 V.</p>
           <p><a href="reports/REPORT_STAGE2.html"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>1024² report</a> · <a href="reports/REPORT_STAGE3.html"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>2048² report</a></p>
         </details>

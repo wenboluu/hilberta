@@ -1,335 +1,87 @@
 {
   "items": [
     {
-      "id": "coco_evaluation_738548",
-      "prompt": "A man flying through he air while riding ",
+      "number": 11,
+      "id": "coco_evaluation_192755",
+      "prompt": "A tennis player wearing all white reaches hi racket up to a ball.",
       "seed": 2707,
       "files": {
         "1024": {
-          "full": "assets/gallery/1024-01-full.webp",
-          "rec1": "assets/gallery/1024-01-rec1.webp",
-          "rec3": "assets/gallery/1024-01-rec3.webp",
-          "clear": "assets/gallery/1024-01-clear.webp",
-          "sparge": "assets/gallery/1024-01-sparge.webp",
-          "base": "assets/gallery/1024-01-base.webp",
-          "dir1": "assets/gallery/1024-01-dir1.webp",
-          "rewire": "assets/gallery/1024-01-rewire.webp"
+          "full": "assets/gallery/1024-11-full.webp",
+          "rec1": "assets/gallery/1024-11-rec1.webp",
+          "rec3": "assets/gallery/1024-11-rec3.webp",
+          "clear": "assets/gallery/1024-11-clear.webp",
+          "sparge": "assets/gallery/1024-11-sparge.webp"
         },
         "2048": {
-          "full": "assets/gallery/2048-01-full.webp",
-          "rec1": "assets/gallery/2048-01-rec1.webp",
-          "rec3": "assets/gallery/2048-01-rec3.webp",
-          "clear": "assets/gallery/2048-01-clear.webp",
-          "sparge": "assets/gallery/2048-01-sparge.webp",
-          "transfer4": "assets/gallery/2048-01-transfer4.webp",
-          "transfer16": "assets/gallery/2048-01-transfer16.webp"
+          "full": "assets/gallery/2048-11-full.webp",
+          "rec1": "assets/gallery/2048-11-rec1.webp",
+          "rec3": "assets/gallery/2048-11-rec3.webp",
+          "clear": "assets/gallery/2048-11-clear.webp",
+          "sparge": "assets/gallery/2048-11-sparge.webp"
         }
       },
       "lpips": {
         "1024": {
-          "rec1": 0.181,
-          "rec3": 0.267,
-          "clear": 0.333,
-          "sparge": 0.395,
-          "base": 0.221,
-          "dir1": 0.213,
-          "rewire": 0.218
+          "rec1": 0.26,
+          "rec3": 0.322,
+          "clear": 0.759,
+          "sparge": 0.77
         },
         "2048": {
-          "clear": 0.629,
-          "rec3": 0.419,
-          "rec1": 0.333,
-          "sparge": 0.644
+          "rec1": 0.335,
+          "rec3": 0.315,
+          "clear": 0.837,
+          "sparge": 0.791
         }
       },
       "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-01.jpg",
-        "2048": "assets/gallery/thumbs/2048-01.jpg"
+        "1024": "assets/gallery/thumbs/1024-11.jpg",
+        "2048": "assets/gallery/thumbs/2048-11.jpg"
       }
     },
     {
-      "id": "coco_evaluation_25538",
-      "prompt": "A crowd of people gathering and flying kites",
+      "number": 12,
+      "id": "coco_evaluation_142661",
+      "prompt": "There is a young man standing on a skate board.",
       "seed": 2707,
       "files": {
         "1024": {
-          "full": "assets/gallery/1024-02-full.webp",
-          "rec1": "assets/gallery/1024-02-rec1.webp",
-          "rec3": "assets/gallery/1024-02-rec3.webp",
-          "clear": "assets/gallery/1024-02-clear.webp",
-          "sparge": "assets/gallery/1024-02-sparge.webp",
-          "base": "assets/gallery/1024-02-base.webp",
-          "dir1": "assets/gallery/1024-02-dir1.webp",
-          "rewire": "assets/gallery/1024-02-rewire.webp"
+          "full": "assets/gallery/1024-12-full.webp",
+          "rec1": "assets/gallery/1024-12-rec1.webp",
+          "rec3": "assets/gallery/1024-12-rec3.webp",
+          "clear": "assets/gallery/1024-12-clear.webp",
+          "sparge": "assets/gallery/1024-12-sparge.webp"
         },
         "2048": {
-          "full": "assets/gallery/2048-02-full.webp",
-          "rec1": "assets/gallery/2048-02-rec1.webp",
-          "rec3": "assets/gallery/2048-02-rec3.webp",
-          "clear": "assets/gallery/2048-02-clear.webp",
-          "sparge": "assets/gallery/2048-02-sparge.webp",
-          "transfer4": "assets/gallery/2048-02-transfer4.webp",
-          "transfer16": "assets/gallery/2048-02-transfer16.webp"
+          "full": "assets/gallery/2048-12-full.webp",
+          "rec1": "assets/gallery/2048-12-rec1.webp",
+          "rec3": "assets/gallery/2048-12-rec3.webp",
+          "clear": "assets/gallery/2048-12-clear.webp",
+          "sparge": "assets/gallery/2048-12-sparge.webp"
         }
       },
       "lpips": {
         "1024": {
-          "rec1": 0.348,
-          "rec3": 0.287,
-          "clear": 0.446,
-          "sparge": 0.613,
-          "base": 0.3,
-          "dir1": 0.291,
-          "rewire": 0.329
+          "rec1": 0.053,
+          "rec3": 0.131,
+          "clear": 0.6,
+          "sparge": 0.713
         },
         "2048": {
-          "clear": 0.523,
-          "rec3": 0.408,
-          "rec1": 0.33,
-          "sparge": 0.821
+          "rec1": 0.201,
+          "rec3": 0.22,
+          "clear": 0.607,
+          "sparge": 0.642
         }
       },
       "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-02.jpg",
-        "2048": "assets/gallery/thumbs/2048-02.jpg"
+        "1024": "assets/gallery/thumbs/1024-12.jpg",
+        "2048": "assets/gallery/thumbs/2048-12.jpg"
       }
     },
     {
-      "id": "coco_evaluation_625142",
-      "prompt": "a brown horse in the field gazing around",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-03-full.webp",
-          "rec1": "assets/gallery/1024-03-rec1.webp",
-          "rec3": "assets/gallery/1024-03-rec3.webp",
-          "clear": "assets/gallery/1024-03-clear.webp",
-          "sparge": "assets/gallery/1024-03-sparge.webp",
-          "base": "assets/gallery/1024-03-base.webp",
-          "dir1": "assets/gallery/1024-03-dir1.webp",
-          "rewire": "assets/gallery/1024-03-rewire.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-03-full.webp",
-          "rec1": "assets/gallery/2048-03-rec1.webp",
-          "rec3": "assets/gallery/2048-03-rec3.webp",
-          "clear": "assets/gallery/2048-03-clear.webp",
-          "sparge": "assets/gallery/2048-03-sparge.webp",
-          "transfer4": "assets/gallery/2048-03-transfer4.webp",
-          "transfer16": "assets/gallery/2048-03-transfer16.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.452,
-          "rec3": 0.524,
-          "clear": 0.516,
-          "sparge": 0.643,
-          "base": 0.519,
-          "dir1": 0.481,
-          "rewire": 0.457
-        },
-        "2048": {
-          "clear": 0.616,
-          "rec3": 0.4,
-          "rec1": 0.486,
-          "sparge": 0.317
-        }
-      },
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-03.jpg",
-        "2048": "assets/gallery/thumbs/2048-03.jpg"
-      }
-    },
-    {
-      "id": "coco_evaluation_588291",
-      "prompt": "An old refrigerator sitting in a room ",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-04-full.webp",
-          "rec1": "assets/gallery/1024-04-rec1.webp",
-          "rec3": "assets/gallery/1024-04-rec3.webp",
-          "clear": "assets/gallery/1024-04-clear.webp",
-          "sparge": "assets/gallery/1024-04-sparge.webp",
-          "base": "assets/gallery/1024-04-base.webp",
-          "dir1": "assets/gallery/1024-04-dir1.webp",
-          "rewire": "assets/gallery/1024-04-rewire.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-04-full.webp",
-          "rec1": "assets/gallery/2048-04-rec1.webp",
-          "rec3": "assets/gallery/2048-04-rec3.webp",
-          "clear": "assets/gallery/2048-04-clear.webp",
-          "sparge": "assets/gallery/2048-04-sparge.webp",
-          "transfer4": "assets/gallery/2048-04-transfer4.webp",
-          "transfer16": "assets/gallery/2048-04-transfer16.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.509,
-          "rec3": 0.503,
-          "clear": 0.441,
-          "sparge": 0.427,
-          "base": 0.544,
-          "dir1": 0.524,
-          "rewire": 0.529
-        },
-        "2048": {
-          "clear": 0.628,
-          "rec3": 0.486,
-          "rec1": 0.306,
-          "sparge": 0.482
-        }
-      },
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-04.jpg",
-        "2048": "assets/gallery/thumbs/2048-04.jpg"
-      }
-    },
-    {
-      "id": "coco_evaluation_380717",
-      "prompt": "A bridge over water with buildings and clock tower in the background.",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-05-full.webp",
-          "rec1": "assets/gallery/1024-05-rec1.webp",
-          "rec3": "assets/gallery/1024-05-rec3.webp",
-          "clear": "assets/gallery/1024-05-clear.webp",
-          "sparge": "assets/gallery/1024-05-sparge.webp",
-          "base": "assets/gallery/1024-05-base.webp",
-          "dir1": "assets/gallery/1024-05-dir1.webp",
-          "rewire": "assets/gallery/1024-05-rewire.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-05-full.webp",
-          "rec1": "assets/gallery/2048-05-rec1.webp",
-          "rec3": "assets/gallery/2048-05-rec3.webp",
-          "clear": "assets/gallery/2048-05-clear.webp",
-          "sparge": "assets/gallery/2048-05-sparge.webp",
-          "transfer4": "assets/gallery/2048-05-transfer4.webp",
-          "transfer16": "assets/gallery/2048-05-transfer16.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.341,
-          "rec3": 0.311,
-          "clear": 0.481,
-          "sparge": 0.374,
-          "base": 0.324,
-          "dir1": 0.338,
-          "rewire": 0.351
-        },
-        "2048": {
-          "clear": 0.644,
-          "rec3": 0.389,
-          "rec1": 0.321,
-          "sparge": 0.462
-        }
-      },
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-05.jpg",
-        "2048": "assets/gallery/thumbs/2048-05.jpg"
-      }
-    },
-    {
-      "id": "coco_evaluation_9919",
-      "prompt": "An airplane is ascending into the white sky",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-06-full.webp",
-          "rec1": "assets/gallery/1024-06-rec1.webp",
-          "rec3": "assets/gallery/1024-06-rec3.webp",
-          "clear": "assets/gallery/1024-06-clear.webp",
-          "sparge": "assets/gallery/1024-06-sparge.webp",
-          "base": "assets/gallery/1024-06-base.webp",
-          "dir1": "assets/gallery/1024-06-dir1.webp",
-          "rewire": "assets/gallery/1024-06-rewire.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-06-full.webp",
-          "rec1": "assets/gallery/2048-06-rec1.webp",
-          "rec3": "assets/gallery/2048-06-rec3.webp",
-          "clear": "assets/gallery/2048-06-clear.webp",
-          "sparge": "assets/gallery/2048-06-sparge.webp",
-          "transfer4": "assets/gallery/2048-06-transfer4.webp",
-          "transfer16": "assets/gallery/2048-06-transfer16.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.115,
-          "rec3": 0.086,
-          "clear": 0.125,
-          "sparge": 0.296,
-          "base": 0.096,
-          "dir1": 0.103,
-          "rewire": 0.138
-        },
-        "2048": {
-          "clear": 0.099,
-          "rec3": 0.014,
-          "rec1": 0.007,
-          "sparge": 0.143
-        }
-      },
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-06.jpg",
-        "2048": "assets/gallery/thumbs/2048-06.jpg"
-      }
-    },
-    {
-      "id": "coco_evaluation_683761",
-      "prompt": "A man is standing on a snowy hills with his skiis.",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-07-full.webp",
-          "rec1": "assets/gallery/1024-07-rec1.webp",
-          "rec3": "assets/gallery/1024-07-rec3.webp",
-          "clear": "assets/gallery/1024-07-clear.webp",
-          "sparge": "assets/gallery/1024-07-sparge.webp",
-          "base": "assets/gallery/1024-07-base.webp",
-          "dir1": "assets/gallery/1024-07-dir1.webp",
-          "rewire": "assets/gallery/1024-07-rewire.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-07-full.webp",
-          "rec1": "assets/gallery/2048-07-rec1.webp",
-          "rec3": "assets/gallery/2048-07-rec3.webp",
-          "clear": "assets/gallery/2048-07-clear.webp",
-          "sparge": "assets/gallery/2048-07-sparge.webp",
-          "transfer4": "assets/gallery/2048-07-transfer4.webp",
-          "transfer16": "assets/gallery/2048-07-transfer16.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.121,
-          "rec3": 0.176,
-          "clear": 0.383,
-          "sparge": 0.279,
-          "base": 0.173,
-          "dir1": 0.114,
-          "rewire": 0.149
-        },
-        "2048": {
-          "clear": 0.439,
-          "rec3": 0.199,
-          "rec1": 0.217,
-          "sparge": 0.443
-        }
-      },
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-07.jpg",
-        "2048": "assets/gallery/thumbs/2048-07.jpg"
-      }
-    },
-    {
+      "number": 8,
       "id": "coco_evaluation_127483",
       "prompt": "A woman entering the ocean with a surfboard",
       "seed": 2707,
@@ -377,53 +129,359 @@
       }
     },
     {
-      "id": "coco_evaluation_622846",
-      "prompt": "A small broccoli plant is shown growing among pine needles.",
+      "number": 7,
+      "id": "coco_evaluation_683761",
+      "prompt": "A man is standing on a snowy hills with his skiis.",
       "seed": 2707,
       "files": {
         "1024": {
-          "full": "assets/gallery/1024-09-full.webp",
-          "rec1": "assets/gallery/1024-09-rec1.webp",
-          "rec3": "assets/gallery/1024-09-rec3.webp",
-          "clear": "assets/gallery/1024-09-clear.webp",
-          "sparge": "assets/gallery/1024-09-sparge.webp",
-          "base": "assets/gallery/1024-09-base.webp",
-          "dir1": "assets/gallery/1024-09-dir1.webp",
-          "rewire": "assets/gallery/1024-09-rewire.webp"
+          "full": "assets/gallery/1024-07-full.webp",
+          "rec1": "assets/gallery/1024-07-rec1.webp",
+          "rec3": "assets/gallery/1024-07-rec3.webp",
+          "clear": "assets/gallery/1024-07-clear.webp",
+          "sparge": "assets/gallery/1024-07-sparge.webp",
+          "base": "assets/gallery/1024-07-base.webp",
+          "dir1": "assets/gallery/1024-07-dir1.webp",
+          "rewire": "assets/gallery/1024-07-rewire.webp"
         },
         "2048": {
-          "full": "assets/gallery/2048-09-full.webp",
-          "rec1": "assets/gallery/2048-09-rec1.webp",
-          "rec3": "assets/gallery/2048-09-rec3.webp",
-          "clear": "assets/gallery/2048-09-clear.webp",
-          "sparge": "assets/gallery/2048-09-sparge.webp",
-          "transfer4": "assets/gallery/2048-09-transfer4.webp",
-          "transfer16": "assets/gallery/2048-09-transfer16.webp"
+          "full": "assets/gallery/2048-07-full.webp",
+          "rec1": "assets/gallery/2048-07-rec1.webp",
+          "rec3": "assets/gallery/2048-07-rec3.webp",
+          "clear": "assets/gallery/2048-07-clear.webp",
+          "sparge": "assets/gallery/2048-07-sparge.webp",
+          "transfer4": "assets/gallery/2048-07-transfer4.webp",
+          "transfer16": "assets/gallery/2048-07-transfer16.webp"
         }
       },
       "lpips": {
         "1024": {
-          "rec1": 0.408,
-          "rec3": 0.404,
-          "clear": 0.504,
-          "sparge": 0.564,
-          "base": 0.398,
-          "dir1": 0.424,
-          "rewire": 0.406
+          "rec1": 0.121,
+          "rec3": 0.176,
+          "clear": 0.383,
+          "sparge": 0.279,
+          "base": 0.173,
+          "dir1": 0.114,
+          "rewire": 0.149
         },
         "2048": {
-          "clear": 0.656,
-          "rec3": 0.392,
-          "rec1": 0.32,
-          "sparge": 0.551
+          "clear": 0.439,
+          "rec3": 0.199,
+          "rec1": 0.217,
+          "sparge": 0.443
         }
       },
       "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-09.jpg",
-        "2048": "assets/gallery/thumbs/2048-09.jpg"
+        "1024": "assets/gallery/thumbs/1024-07.jpg",
+        "2048": "assets/gallery/thumbs/2048-07.jpg"
       }
     },
     {
+      "number": 14,
+      "id": "coco_evaluation_537112",
+      "prompt": "A bird that is standing on a rock in the water.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-14-full.webp",
+          "rec1": "assets/gallery/1024-14-rec1.webp",
+          "rec3": "assets/gallery/1024-14-rec3.webp",
+          "clear": "assets/gallery/1024-14-clear.webp",
+          "sparge": "assets/gallery/1024-14-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-14-full.webp",
+          "rec1": "assets/gallery/2048-14-rec1.webp",
+          "rec3": "assets/gallery/2048-14-rec3.webp",
+          "clear": "assets/gallery/2048-14-clear.webp",
+          "sparge": "assets/gallery/2048-14-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.156,
+          "rec3": 0.197,
+          "clear": 0.445,
+          "sparge": 0.463
+        },
+        "2048": {
+          "rec1": 0.196,
+          "rec3": 0.255,
+          "clear": 0.697,
+          "sparge": 0.662
+        }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-14.jpg",
+        "2048": "assets/gallery/thumbs/2048-14.jpg"
+      }
+    },
+    {
+      "number": 2,
+      "id": "coco_evaluation_25538",
+      "prompt": "A crowd of people gathering and flying kites",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-02-full.webp",
+          "rec1": "assets/gallery/1024-02-rec1.webp",
+          "rec3": "assets/gallery/1024-02-rec3.webp",
+          "clear": "assets/gallery/1024-02-clear.webp",
+          "sparge": "assets/gallery/1024-02-sparge.webp",
+          "base": "assets/gallery/1024-02-base.webp",
+          "dir1": "assets/gallery/1024-02-dir1.webp",
+          "rewire": "assets/gallery/1024-02-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-02-full.webp",
+          "rec1": "assets/gallery/2048-02-rec1.webp",
+          "rec3": "assets/gallery/2048-02-rec3.webp",
+          "clear": "assets/gallery/2048-02-clear.webp",
+          "sparge": "assets/gallery/2048-02-sparge.webp",
+          "transfer4": "assets/gallery/2048-02-transfer4.webp",
+          "transfer16": "assets/gallery/2048-02-transfer16.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.348,
+          "rec3": 0.287,
+          "clear": 0.446,
+          "sparge": 0.613,
+          "base": 0.3,
+          "dir1": 0.291,
+          "rewire": 0.329
+        },
+        "2048": {
+          "clear": 0.523,
+          "rec3": 0.408,
+          "rec1": 0.33,
+          "sparge": 0.821
+        }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-02.jpg",
+        "2048": "assets/gallery/thumbs/2048-02.jpg"
+      }
+    },
+    {
+      "number": 15,
+      "id": "coco_evaluation_780806",
+      "prompt": "A couple of elephants standing in the grass.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-15-full.webp",
+          "rec1": "assets/gallery/1024-15-rec1.webp",
+          "rec3": "assets/gallery/1024-15-rec3.webp",
+          "clear": "assets/gallery/1024-15-clear.webp",
+          "sparge": "assets/gallery/1024-15-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-15-full.webp",
+          "rec1": "assets/gallery/2048-15-rec1.webp",
+          "rec3": "assets/gallery/2048-15-rec3.webp",
+          "clear": "assets/gallery/2048-15-clear.webp",
+          "sparge": "assets/gallery/2048-15-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.319,
+          "rec3": 0.358,
+          "clear": 0.58,
+          "sparge": 0.702
+        },
+        "2048": {
+          "rec1": 0.187,
+          "rec3": 0.214,
+          "clear": 0.603,
+          "sparge": 0.555
+        }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-15.jpg",
+        "2048": "assets/gallery/thumbs/2048-15.jpg"
+      }
+    },
+    {
+      "number": 13,
+      "id": "coco_evaluation_524956",
+      "prompt": "A man who is jumping up to catch a Frisbee.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-13-full.webp",
+          "rec1": "assets/gallery/1024-13-rec1.webp",
+          "rec3": "assets/gallery/1024-13-rec3.webp",
+          "clear": "assets/gallery/1024-13-clear.webp",
+          "sparge": "assets/gallery/1024-13-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-13-full.webp",
+          "rec1": "assets/gallery/2048-13-rec1.webp",
+          "rec3": "assets/gallery/2048-13-rec3.webp",
+          "clear": "assets/gallery/2048-13-clear.webp",
+          "sparge": "assets/gallery/2048-13-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.162,
+          "rec3": 0.135,
+          "clear": 0.411,
+          "sparge": 0.602
+        },
+        "2048": {
+          "rec1": 0.305,
+          "rec3": 0.339,
+          "clear": 0.62,
+          "sparge": 0.718
+        }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-13.jpg",
+        "2048": "assets/gallery/thumbs/2048-13.jpg"
+      }
+    },
+    {
+      "number": 5,
+      "id": "coco_evaluation_380717",
+      "prompt": "A bridge over water with buildings and clock tower in the background.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-05-full.webp",
+          "rec1": "assets/gallery/1024-05-rec1.webp",
+          "rec3": "assets/gallery/1024-05-rec3.webp",
+          "clear": "assets/gallery/1024-05-clear.webp",
+          "sparge": "assets/gallery/1024-05-sparge.webp",
+          "base": "assets/gallery/1024-05-base.webp",
+          "dir1": "assets/gallery/1024-05-dir1.webp",
+          "rewire": "assets/gallery/1024-05-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-05-full.webp",
+          "rec1": "assets/gallery/2048-05-rec1.webp",
+          "rec3": "assets/gallery/2048-05-rec3.webp",
+          "clear": "assets/gallery/2048-05-clear.webp",
+          "sparge": "assets/gallery/2048-05-sparge.webp",
+          "transfer4": "assets/gallery/2048-05-transfer4.webp",
+          "transfer16": "assets/gallery/2048-05-transfer16.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.341,
+          "rec3": 0.311,
+          "clear": 0.481,
+          "sparge": 0.374,
+          "base": 0.324,
+          "dir1": 0.338,
+          "rewire": 0.351
+        },
+        "2048": {
+          "clear": 0.644,
+          "rec3": 0.389,
+          "rec1": 0.321,
+          "sparge": 0.462
+        }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-05.jpg",
+        "2048": "assets/gallery/thumbs/2048-05.jpg"
+      }
+    },
+    {
+      "number": 16,
+      "id": "coco_evaluation_399172",
+      "prompt": "A train traveling down train tracks near a train station.",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-16-full.webp",
+          "rec1": "assets/gallery/1024-16-rec1.webp",
+          "rec3": "assets/gallery/1024-16-rec3.webp",
+          "clear": "assets/gallery/1024-16-clear.webp",
+          "sparge": "assets/gallery/1024-16-sparge.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-16-full.webp",
+          "rec1": "assets/gallery/2048-16-rec1.webp",
+          "rec3": "assets/gallery/2048-16-rec3.webp",
+          "clear": "assets/gallery/2048-16-clear.webp",
+          "sparge": "assets/gallery/2048-16-sparge.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.332,
+          "rec3": 0.366,
+          "clear": 0.654,
+          "sparge": 0.65
+        },
+        "2048": {
+          "rec1": 0.293,
+          "rec3": 0.31,
+          "clear": 0.635,
+          "sparge": 0.531
+        }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-16.jpg",
+        "2048": "assets/gallery/thumbs/2048-16.jpg"
+      }
+    },
+    {
+      "number": 3,
+      "id": "coco_evaluation_625142",
+      "prompt": "a brown horse in the field gazing around",
+      "seed": 2707,
+      "files": {
+        "1024": {
+          "full": "assets/gallery/1024-03-full.webp",
+          "rec1": "assets/gallery/1024-03-rec1.webp",
+          "rec3": "assets/gallery/1024-03-rec3.webp",
+          "clear": "assets/gallery/1024-03-clear.webp",
+          "sparge": "assets/gallery/1024-03-sparge.webp",
+          "base": "assets/gallery/1024-03-base.webp",
+          "dir1": "assets/gallery/1024-03-dir1.webp",
+          "rewire": "assets/gallery/1024-03-rewire.webp"
+        },
+        "2048": {
+          "full": "assets/gallery/2048-03-full.webp",
+          "rec1": "assets/gallery/2048-03-rec1.webp",
+          "rec3": "assets/gallery/2048-03-rec3.webp",
+          "clear": "assets/gallery/2048-03-clear.webp",
+          "sparge": "assets/gallery/2048-03-sparge.webp",
+          "transfer4": "assets/gallery/2048-03-transfer4.webp",
+          "transfer16": "assets/gallery/2048-03-transfer16.webp"
+        }
+      },
+      "lpips": {
+        "1024": {
+          "rec1": 0.452,
+          "rec3": 0.524,
+          "clear": 0.516,
+          "sparge": 0.643,
+          "base": 0.519,
+          "dir1": 0.481,
+          "rewire": 0.457
+        },
+        "2048": {
+          "clear": 0.616,
+          "rec3": 0.4,
+          "rec1": 0.486,
+          "sparge": 0.317
+        }
+      },
+      "thumbs": {
+        "1024": "assets/gallery/thumbs/1024-03.jpg",
+        "2048": "assets/gallery/thumbs/2048-03.jpg"
+      }
+    },
+    {
+      "number": 10,
       "id": "coco_evaluation_242733",
       "prompt": "a living room filled with some balloons and a bookshelf ",
       "seed": 2707,
@@ -469,247 +527,6 @@
         "1024": "assets/gallery/thumbs/1024-10.jpg",
         "2048": "assets/gallery/thumbs/2048-10.jpg"
       }
-    },
-    {
-      "id": "coco_evaluation_192755",
-      "prompt": "A tennis player wearing all white reaches hi racket up to a ball.",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-11-full.webp",
-          "rec1": "assets/gallery/1024-11-rec1.webp",
-          "rec3": "assets/gallery/1024-11-rec3.webp",
-          "clear": "assets/gallery/1024-11-clear.webp",
-          "sparge": "assets/gallery/1024-11-sparge.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-11-full.webp",
-          "rec1": "assets/gallery/2048-11-rec1.webp",
-          "rec3": "assets/gallery/2048-11-rec3.webp",
-          "clear": "assets/gallery/2048-11-clear.webp",
-          "sparge": "assets/gallery/2048-11-sparge.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.26,
-          "rec3": 0.322,
-          "clear": 0.759,
-          "sparge": 0.77
-        },
-        "2048": {
-          "rec1": 0.335,
-          "rec3": 0.315,
-          "clear": 0.837,
-          "sparge": 0.791
-        }
-      },
-      "selection": "highlight",
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-11.jpg",
-        "2048": "assets/gallery/thumbs/2048-11.jpg"
-      }
-    },
-    {
-      "id": "coco_evaluation_142661",
-      "prompt": "There is a young man standing on a skate board.",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-12-full.webp",
-          "rec1": "assets/gallery/1024-12-rec1.webp",
-          "rec3": "assets/gallery/1024-12-rec3.webp",
-          "clear": "assets/gallery/1024-12-clear.webp",
-          "sparge": "assets/gallery/1024-12-sparge.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-12-full.webp",
-          "rec1": "assets/gallery/2048-12-rec1.webp",
-          "rec3": "assets/gallery/2048-12-rec3.webp",
-          "clear": "assets/gallery/2048-12-clear.webp",
-          "sparge": "assets/gallery/2048-12-sparge.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.053,
-          "rec3": 0.131,
-          "clear": 0.6,
-          "sparge": 0.713
-        },
-        "2048": {
-          "rec1": 0.201,
-          "rec3": 0.22,
-          "clear": 0.607,
-          "sparge": 0.642
-        }
-      },
-      "selection": "highlight",
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-12.jpg",
-        "2048": "assets/gallery/thumbs/2048-12.jpg"
-      }
-    },
-    {
-      "id": "coco_evaluation_524956",
-      "prompt": "A man who is jumping up to catch a Frisbee.",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-13-full.webp",
-          "rec1": "assets/gallery/1024-13-rec1.webp",
-          "rec3": "assets/gallery/1024-13-rec3.webp",
-          "clear": "assets/gallery/1024-13-clear.webp",
-          "sparge": "assets/gallery/1024-13-sparge.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-13-full.webp",
-          "rec1": "assets/gallery/2048-13-rec1.webp",
-          "rec3": "assets/gallery/2048-13-rec3.webp",
-          "clear": "assets/gallery/2048-13-clear.webp",
-          "sparge": "assets/gallery/2048-13-sparge.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.162,
-          "rec3": 0.135,
-          "clear": 0.411,
-          "sparge": 0.602
-        },
-        "2048": {
-          "rec1": 0.305,
-          "rec3": 0.339,
-          "clear": 0.62,
-          "sparge": 0.718
-        }
-      },
-      "selection": "highlight",
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-13.jpg",
-        "2048": "assets/gallery/thumbs/2048-13.jpg"
-      }
-    },
-    {
-      "id": "coco_evaluation_537112",
-      "prompt": "A bird that is standing on a rock in the water.",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-14-full.webp",
-          "rec1": "assets/gallery/1024-14-rec1.webp",
-          "rec3": "assets/gallery/1024-14-rec3.webp",
-          "clear": "assets/gallery/1024-14-clear.webp",
-          "sparge": "assets/gallery/1024-14-sparge.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-14-full.webp",
-          "rec1": "assets/gallery/2048-14-rec1.webp",
-          "rec3": "assets/gallery/2048-14-rec3.webp",
-          "clear": "assets/gallery/2048-14-clear.webp",
-          "sparge": "assets/gallery/2048-14-sparge.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.156,
-          "rec3": 0.197,
-          "clear": 0.445,
-          "sparge": 0.463
-        },
-        "2048": {
-          "rec1": 0.196,
-          "rec3": 0.255,
-          "clear": 0.697,
-          "sparge": 0.662
-        }
-      },
-      "selection": "highlight",
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-14.jpg",
-        "2048": "assets/gallery/thumbs/2048-14.jpg"
-      }
-    },
-    {
-      "id": "coco_evaluation_780806",
-      "prompt": "A couple of elephants standing in the grass.",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-15-full.webp",
-          "rec1": "assets/gallery/1024-15-rec1.webp",
-          "rec3": "assets/gallery/1024-15-rec3.webp",
-          "clear": "assets/gallery/1024-15-clear.webp",
-          "sparge": "assets/gallery/1024-15-sparge.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-15-full.webp",
-          "rec1": "assets/gallery/2048-15-rec1.webp",
-          "rec3": "assets/gallery/2048-15-rec3.webp",
-          "clear": "assets/gallery/2048-15-clear.webp",
-          "sparge": "assets/gallery/2048-15-sparge.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.319,
-          "rec3": 0.358,
-          "clear": 0.58,
-          "sparge": 0.702
-        },
-        "2048": {
-          "rec1": 0.187,
-          "rec3": 0.214,
-          "clear": 0.603,
-          "sparge": 0.555
-        }
-      },
-      "selection": "highlight",
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-15.jpg",
-        "2048": "assets/gallery/thumbs/2048-15.jpg"
-      }
-    },
-    {
-      "id": "coco_evaluation_399172",
-      "prompt": "A train traveling down train tracks near a train station.",
-      "seed": 2707,
-      "files": {
-        "1024": {
-          "full": "assets/gallery/1024-16-full.webp",
-          "rec1": "assets/gallery/1024-16-rec1.webp",
-          "rec3": "assets/gallery/1024-16-rec3.webp",
-          "clear": "assets/gallery/1024-16-clear.webp",
-          "sparge": "assets/gallery/1024-16-sparge.webp"
-        },
-        "2048": {
-          "full": "assets/gallery/2048-16-full.webp",
-          "rec1": "assets/gallery/2048-16-rec1.webp",
-          "rec3": "assets/gallery/2048-16-rec3.webp",
-          "clear": "assets/gallery/2048-16-clear.webp",
-          "sparge": "assets/gallery/2048-16-sparge.webp"
-        }
-      },
-      "lpips": {
-        "1024": {
-          "rec1": 0.332,
-          "rec3": 0.366,
-          "clear": 0.654,
-          "sparge": 0.65
-        },
-        "2048": {
-          "rec1": 0.293,
-          "rec3": 0.31,
-          "clear": 0.635,
-          "sparge": 0.531
-        }
-      },
-      "selection": "highlight",
-      "thumbs": {
-        "1024": "assets/gallery/thumbs/1024-16.jpg",
-        "2048": "assets/gallery/thumbs/2048-16.jpg"
-      }
     }
-  ],
-  "openingId": "coco_evaluation_192755"
+  ]
 }

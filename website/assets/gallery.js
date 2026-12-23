@@ -19,12 +19,6 @@
     zoom.querySelector('span').textContent = active ? 'Reset zoom' : 'Zoom together';
   }
   zoom.addEventListener('click', () => magnify(!magnified));
-  const info = root.querySelector('.sample-info');
-  info.addEventListener('click', () => {
-    const note = $('#sample-selection');
-    note.hidden = !note.hidden;
-    info.setAttribute('aria-expanded', !note.hidden);
-  });
   root.addEventListener('keydown', e => {
     if (e.key === 'Escape') magnify(false);
     if (!magnified || !e.target.matches('.sample-zoom, .zoom-toggle')) return;
@@ -62,11 +56,12 @@
     });
   }
 
-  function gallery({items, openingId}) {
+  function gallery({items}) {
     const params = new URLSearchParams(location.search);
     const sizes = [...root.querySelectorAll('[data-gallery-size]')];
-    const start = Number(params.get('sample')) - 1;
-    let current = items[start] ? start : Math.max(0, items.findIndex(item => item.id === openingId));
+    // Public links use stable numbers, independent of thumbnail order.
+    const indexFor = params => items.findIndex(item => item.number === Number(params.get('sample')));
+    let current = Math.max(0, indexFor(params));
     let size = (sizes.find(b => b.dataset.gallerySize === params.get('size')) ||
       sizes.find(b => b.getAttribute('aria-pressed') === 'true')).dataset.gallerySize;
     let revision = 0;
@@ -83,11 +78,10 @@
       score.className = 'sample-score';
       button.append(score);
     }
-    const strips = [...root.querySelectorAll('.prompt-strip')];
+    const strip = root.querySelector('.prompt-strip');
     const studies = root.querySelector('.study-links');
     const jumps = [...studies.querySelectorAll('a')];
     const thumbnails = items.map((sample, i) => {
-      const strip = strips.find(el => el.dataset.set === (sample.selection || 'original'));
       const button = document.createElement('button');
       button.type = 'button';
       button.title = sample.prompt.trim();
@@ -101,8 +95,6 @@
       strip.append(button);
       return button;
     });
-    // Keep existing sample links stable even when the highlights appear first.
-    const order = strips.flatMap(strip => [...strip.children].map(button => thumbnails.indexOf(button)));
     function select(index) {
       if (current === index) return;
       current = index;
@@ -121,8 +113,8 @@
       });
       $('#gallery .gallery-nav p').textContent = '“' + sample.prompt.trim() + '”';
       const link = $('#gallery .sample-index');
-      link.textContent = (order.indexOf(current) + 1) + ' / ' + items.length + ' · Seed ' + sample.seed;
-      link.href = '?sample=' + (current + 1) + '&size=' + size + '#gallery';
+      link.textContent = (current + 1) + ' / ' + items.length + ' · Seed ' + sample.seed;
+      link.href = '?sample=' + sample.number + '&size=' + size + '#gallery';
       status.hidden = true;
       grid.setAttribute('aria-busy', 'true');
       // Clear the previous prompt before loading. A late response must never
@@ -159,14 +151,14 @@
     }
 
     root.querySelectorAll('.gallery-nav button').forEach((button, i) => button.addEventListener('click', () => {
-      select(order[(order.indexOf(current) + (i ? 1 : -1) + order.length) % order.length]);
+      select((current + (i ? 1 : -1) + items.length) % items.length);
     }));
     jumps.forEach(link => link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const target = new URL(link.href).searchParams;
       size = target.get('size');
-      select(Number(target.get('sample')) - 1);
+      select(indexFor(target));
       thumbnails[current].focus({preventScroll: true});
       root.scrollIntoView({block: 'start'});
     }));
